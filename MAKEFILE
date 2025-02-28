@@ -19,3 +19,6 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 # Nettoyage
 clean:
 	rm -rf $(OBJ_DIR)/*.o $(BIN_DIR)/projet
+
+doc:
+	doxygen Doxyfile
