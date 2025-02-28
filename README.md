@@ -36,7 +36,7 @@ La documentation du projet est générée avec **Doxygen**.
 Pour la générer, exécute :
 
 ```sh
-make doc
+doxygen ./doc/Doxyfile
 ```
 
 Les fichiers HTML générés se trouvent dans le dossier `doc/html/` et peuvent être ouverts avec un navigateur.

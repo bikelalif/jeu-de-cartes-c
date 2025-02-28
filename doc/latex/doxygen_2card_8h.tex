@@ -1,0 +1,135 @@
+\doxysection{/mnt/c/\+Users/vasan/\+Nextcloud/\+Ecole/\+S2/\+Projet/doxygen/card.h File Reference}
+\hypertarget{doxygen_2card_8h}{}\label{doxygen_2card_8h}\index{/mnt/c/Users/vasan/Nextcloud/Ecole/S2/Projet/doxygen/card.h@{/mnt/c/Users/vasan/Nextcloud/Ecole/S2/Projet/doxygen/card.h}}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}} \mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}} \mbox{\hyperlink{doxygen_2card_8h_a65f7e83f61108cf94bd1156770f85fbd}{create\+\_\+card}} ()
+\begin{DoxyCompactList}\small\item\em Crée une carte vide avec un identifiant unique. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{doxygen_2card_8h_a5b25221697aceb56336f6ca7ab0f760b}{free\+\_\+card}} (\mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}} c)
+\begin{DoxyCompactList}\small\item\em Libère la mémoire allouée pour une carte. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{doxygen_2card_8h_a6d588737806168b9582819e8198d37c9}{get\+\_\+card\+\_\+id}} (\mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}} c)
+\begin{DoxyCompactList}\small\item\em Récupère l\textquotesingle{}identifiant unique d\textquotesingle{}une carte. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}} \mbox{\hyperlink{doxygen_2card_8h_adecd2a3ed68309d5f1529d0397d24ce0}{get\+\_\+card\+\_\+by\+\_\+id}} (int card\+\_\+id)
+\begin{DoxyCompactList}\small\item\em Récupère une carte à partir de son identifiant. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{doxygen_2card_8h_ae72c45bc678c37b4867b556abe878828}{get\+\_\+value}} (\mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}} c)
+\begin{DoxyCompactList}\small\item\em Récupère la valeur associée à une carte. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{doxygen_2card_8h_a444a66c757a4205fbebef2e3e3ee60a3}{set\+\_\+value}} (\mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}} c, int value)
+\begin{DoxyCompactList}\small\item\em Définit la valeur d\textquotesingle{}une carte. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}\label{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa} 
+\index{card.h@{card.h}!card@{card}}
+\index{card@{card}!card.h@{card.h}}
+\doxysubsubsection{\texorpdfstring{card}{card}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}} \mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}}}
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{doxygen_2card_8h_a65f7e83f61108cf94bd1156770f85fbd}\label{doxygen_2card_8h_a65f7e83f61108cf94bd1156770f85fbd} 
+\index{card.h@{card.h}!create\_card@{create\_card}}
+\index{create\_card@{create\_card}!card.h@{card.h}}
+\doxysubsubsection{\texorpdfstring{create\_card()}{create\_card()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}} create\+\_\+card (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Crée une carte vide avec un identifiant unique. 
+
+Cette fonction alloue la mémoire nécessaire pour une carte. La carte est initialement sans valeur.
+
+\begin{DoxyReturn}{Returns}
+Une nouvelle carte avec un identifiant unique. 
+\end{DoxyReturn}
+\Hypertarget{doxygen_2card_8h_a5b25221697aceb56336f6ca7ab0f760b}\label{doxygen_2card_8h_a5b25221697aceb56336f6ca7ab0f760b} 
+\index{card.h@{card.h}!free\_card@{free\_card}}
+\index{free\_card@{free\_card}!card.h@{card.h}}
+\doxysubsubsection{\texorpdfstring{free\_card()}{free\_card()}}
+{\footnotesize\ttfamily void free\+\_\+card (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}}}]{c }\end{DoxyParamCaption})}
+
+
+
+Libère la mémoire allouée pour une carte. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em c} & Une carte valide à libérer. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{doxygen_2card_8h_adecd2a3ed68309d5f1529d0397d24ce0}\label{doxygen_2card_8h_adecd2a3ed68309d5f1529d0397d24ce0} 
+\index{card.h@{card.h}!get\_card\_by\_id@{get\_card\_by\_id}}
+\index{get\_card\_by\_id@{get\_card\_by\_id}!card.h@{card.h}}
+\doxysubsubsection{\texorpdfstring{get\_card\_by\_id()}{get\_card\_by\_id()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}} get\+\_\+card\+\_\+by\+\_\+id (\begin{DoxyParamCaption}\item[{int}]{card\+\_\+id }\end{DoxyParamCaption})}
+
+
+
+Récupère une carte à partir de son identifiant. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em card\+\_\+id} & L\textquotesingle{}identifiant de la carte. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+La carte correspondant à l\textquotesingle{}identifiant donné. 
+\end{DoxyReturn}
+\Hypertarget{doxygen_2card_8h_a6d588737806168b9582819e8198d37c9}\label{doxygen_2card_8h_a6d588737806168b9582819e8198d37c9} 
+\index{card.h@{card.h}!get\_card\_id@{get\_card\_id}}
+\index{get\_card\_id@{get\_card\_id}!card.h@{card.h}}
+\doxysubsubsection{\texorpdfstring{get\_card\_id()}{get\_card\_id()}}
+{\footnotesize\ttfamily int get\+\_\+card\+\_\+id (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}}}]{c }\end{DoxyParamCaption})}
+
+
+
+Récupère l\textquotesingle{}identifiant unique d\textquotesingle{}une carte. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em c} & La carte dont l\textquotesingle{}identifiant doit être retourné. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+L\textquotesingle{}identifiant unique de la carte. 
+\end{DoxyReturn}
+\Hypertarget{doxygen_2card_8h_ae72c45bc678c37b4867b556abe878828}\label{doxygen_2card_8h_ae72c45bc678c37b4867b556abe878828} 
+\index{card.h@{card.h}!get\_value@{get\_value}}
+\index{get\_value@{get\_value}!card.h@{card.h}}
+\doxysubsubsection{\texorpdfstring{get\_value()}{get\_value()}}
+{\footnotesize\ttfamily int get\+\_\+value (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}}}]{c }\end{DoxyParamCaption})}
+
+
+
+Récupère la valeur associée à une carte. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em c} & La carte dont la valeur doit être retournée. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+La valeur de la carte. 
+\end{DoxyReturn}
+\Hypertarget{doxygen_2card_8h_a444a66c757a4205fbebef2e3e3ee60a3}\label{doxygen_2card_8h_a444a66c757a4205fbebef2e3e3ee60a3} 
+\index{card.h@{card.h}!set\_value@{set\_value}}
+\index{set\_value@{set\_value}!card.h@{card.h}}
+\doxysubsubsection{\texorpdfstring{set\_value()}{set\_value()}}
+{\footnotesize\ttfamily void set\+\_\+value (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}}}]{c,  }\item[{int}]{value }\end{DoxyParamCaption})}
+
+
+
+Définit la valeur d\textquotesingle{}une carte. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em c} & La carte dont la valeur doit être définie. \\
+\hline
+{\em value} & La valeur à attribuer à la carte. \\
+\hline
+\end{DoxyParams}

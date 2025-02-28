@@ -1,0 +1,32 @@
+\chapter{Projet Jeu de Cartes}
+\hypertarget{md_README}{}\label{md_README}\index{Projet Jeu de Cartes@{Projet Jeu de Cartes}}
+\label{md_README_autotoc_md7}%
+\Hypertarget{md_README_autotoc_md7}%
+ \hypertarget{md_README_autotoc_md8}{}\doxysection{\texorpdfstring{Description}{Description}}\label{md_README_autotoc_md8}
+Ce projet implémente un jeu de cartes avec gestion des joueurs, du plateau et des interactions via une interface utilisateur.\hypertarget{md_README_autotoc_md9}{}\doxysection{\texorpdfstring{Structure}{Structure}}\label{md_README_autotoc_md9}
+
+\begin{DoxyItemize}
+\item {\ttfamily card.\+h} \+: Gestion des cartes (création, manipulation, identification).
+\item {\ttfamily player.\+h} \+: Gestion des joueurs (création, gestion des mains et des cartes jouées).
+\item {\ttfamily board.\+h} \+: Gestion du plateau de jeu (organisation des cartes et des joueurs).
+\item {\ttfamily interface.\+h} \+: Interface utilisateur pour les interactions et l\textquotesingle{}affichage.
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md10}{}\doxysection{\texorpdfstring{Fonctionnalités principales}{Fonctionnalités principales}}\label{md_README_autotoc_md10}
+✔ Création et gestion des cartes et des joueurs.
+
+✔ Manipulation des cartes (ajout, suppression, jeu de cartes).
+
+✔ Affichage du plateau et interactions utilisateur.
+
+✔ Gestion des paris et des tours de jeu.\hypertarget{md_README_autotoc_md11}{}\doxysection{\texorpdfstring{Compilation et exécution}{Compilation et exécution}}\label{md_README_autotoc_md11}
+Compiler avec \+: {\ttfamily make}\hypertarget{md_README_autotoc_md12}{}\doxysection{\texorpdfstring{Documentation}{Documentation}}\label{md_README_autotoc_md12}
+La documentation se trouve dans le dossier {\ttfamily doc}\hypertarget{md_README_autotoc_md13}{}\doxysection{\texorpdfstring{Documentation}{Documentation}}\label{md_README_autotoc_md13}
+La documentation du projet est générée avec {\bfseries{Doxygen}}. Pour la générer, exécute \+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{doxygen\ ./doc/Doxyfile}
+
+\end{DoxyCode}
+
+
+Les fichiers HTML générés se trouvent dans le dossier {\ttfamily doc/html/} et peuvent être ouverts avec un navigateur. 

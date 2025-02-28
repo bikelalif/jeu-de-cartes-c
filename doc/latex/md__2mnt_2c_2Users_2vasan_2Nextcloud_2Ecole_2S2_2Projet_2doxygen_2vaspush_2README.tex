@@ -1,0 +1,29 @@
+\chapter{Projet Jeu de Cartes}
+\hypertarget{md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README}{}\label{md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README}\index{Projet Jeu de Cartes@{Projet Jeu de Cartes}}
+\label{md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README_autotoc_md0}%
+\Hypertarget{md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README_autotoc_md0}%
+ \hypertarget{md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README_autotoc_md1}{}\doxysection{\texorpdfstring{Description}{Description}}\label{md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README_autotoc_md1}
+Ce projet implémente un jeu de cartes avec gestion des joueurs, du plateau et des interactions via une interface utilisateur.\hypertarget{md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README_autotoc_md2}{}\doxysection{\texorpdfstring{Structure}{Structure}}\label{md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README_autotoc_md2}
+
+\begin{DoxyItemize}
+\item {\ttfamily card.\+h} \+: Gestion des cartes (création, manipulation, identification).
+\item {\ttfamily player.\+h} \+: Gestion des joueurs (création, gestion des mains et des cartes jouées).
+\item {\ttfamily board.\+h} \+: Gestion du plateau de jeu (organisation des cartes et des joueurs).
+\item {\ttfamily interface.\+h} \+: Interface utilisateur pour les interactions et l\textquotesingle{}affichage.
+\end{DoxyItemize}\hypertarget{md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README_autotoc_md3}{}\doxysection{\texorpdfstring{Fonctionnalités principales}{Fonctionnalités principales}}\label{md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README_autotoc_md3}
+✔ Création et gestion des cartes et des joueurs.~\newline
+✔ Manipulation des cartes (ajout, suppression, jeu de cartes).~\newline
+✔ Affichage du plateau et interactions utilisateur.~\newline
+✔ Gestion des paris et des tours de jeu.\hypertarget{md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README_autotoc_md4}{}\doxysection{\texorpdfstring{Compilation et exécution}{Compilation et exécution}}\label{md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README_autotoc_md4}
+Compiler avec \+: make\hypertarget{md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README_autotoc_md5}{}\doxysection{\texorpdfstring{Documentation}{Documentation}}\label{md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README_autotoc_md5}
+La documentation se trouve dans le dossier {\ttfamily doc}\hypertarget{md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README_autotoc_md6}{}\doxysection{\texorpdfstring{Documentation}{Documentation}}\label{md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README_autotoc_md6}
+La documentation du projet est générée avec {\bfseries{Doxygen}}. Pour la générer, exécute \+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{make\ doc}
+
+\end{DoxyCode}
+
+
+Les fichiers HTML générés se trouvent dans le dossier {\ttfamily doc/html/} et peuvent être ouverts avec un navigateur. 

@@ -1,0 +1,293 @@
+\doxysection{include/board.h File Reference}
+\hypertarget{projet-prim_2include_2board_8h}{}\label{projet-prim_2include_2board_8h}\index{include/board.h@{include/board.h}}
+
+
+Gestion du plateau de jeu.  
+
+
+{\ttfamily \#include "{}player.\+h"{}}\newline
+{\ttfamily \#include "{}card.\+h"{}}\newline
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} \mbox{\hyperlink{projet-prim_2include_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} \mbox{\hyperlink{projet-prim_2include_2board_8h_ac1a19a3cb28023c7ad7bcab1732b4ece}{create\+\_\+board}} ()
+\begin{DoxyCompactList}\small\item\em Creates an empty board. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{projet-prim_2include_2board_8h_aa54852e4a7dfcb6df20ac3cbdef49f2e}{free\+\_\+board}} (\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} \texorpdfstring{$\ast$}{*}b)
+\begin{DoxyCompactList}\small\item\em Frees the board. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{projet-prim_2include_2board_8h_af0ecc455c8387d7fb325be3cc0716818}{add\+\_\+team}} (\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} \texorpdfstring{$\ast$}{*}b)
+\begin{DoxyCompactList}\small\item\em Adds a team to the board. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{projet-prim_2include_2board_8h_a336cd8d02355c3a2bb85b851477f91ec}{get\+\_\+number\+\_\+of\+\_\+teams}} (\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} b)
+\begin{DoxyCompactList}\small\item\em Gets the number of teams on the board. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{projet-prim_2include_2board_8h_a962b1fdc80d0ed66c9a2bcab0dc4575f}{add\+\_\+player\+\_\+to\+\_\+team}} (\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} \texorpdfstring{$\ast$}{*}b, int team\+\_\+id, \mbox{\hyperlink{doxygen_2player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} p)
+\begin{DoxyCompactList}\small\item\em Adds a player to a team on the board. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{projet-prim_2include_2board_8h_abc9204dd527293044bb3f15eb4938c86}{get\+\_\+number\+\_\+of\+\_\+players\+\_\+in\+\_\+team}} (\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} b, int team\+\_\+id)
+\begin{DoxyCompactList}\small\item\em Gets the number of players in a team. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{doxygen_2player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} \mbox{\hyperlink{projet-prim_2include_2board_8h_af2ffc1cbf6af46494eebf18b866cac37}{get\+\_\+player}} (\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} b, int team\+\_\+id, int index\+\_\+player)
+\begin{DoxyCompactList}\small\item\em Gets a player from a team by index. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{projet-prim_2include_2board_8h_a608473a7e8d25a794d2a080fd6fe475a}{get\+\_\+score\+\_\+of\+\_\+team}} (\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} b, int team\+\_\+id)
+\begin{DoxyCompactList}\small\item\em Gets the score of a team. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{projet-prim_2include_2board_8h_a6299cebf53858f532031e6883187b856}{set\+\_\+score\+\_\+of\+\_\+team}} (\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} \texorpdfstring{$\ast$}{*}b, int team\+\_\+id, int score)
+\begin{DoxyCompactList}\small\item\em Sets the score of a team. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{projet-prim_2include_2board_8h_a3789de4f8804240c773f79cd20bc7925}{add\+\_\+out\+\_\+of\+\_\+game\+\_\+card}} (\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} \texorpdfstring{$\ast$}{*}b, \mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}} c)
+\begin{DoxyCompactList}\small\item\em Adds a card to the set of cards set aside. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{projet-prim_2include_2board_8h_acbd2d335776adb747a62a6437fcddba7}{get\+\_\+number\+\_\+of\+\_\+out\+\_\+of\+\_\+game\+\_\+cards}} (\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} b)
+\begin{DoxyCompactList}\small\item\em Gets the number of cards set aside. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}} \mbox{\hyperlink{projet-prim_2include_2board_8h_aa4eb15d4dd4314e5c0ec86f176d28591}{get\+\_\+out\+\_\+of\+\_\+game\+\_\+card}} (\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} b, int card\+\_\+index)
+\begin{DoxyCompactList}\small\item\em Gets a card from the set aside by index. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{projet-prim_2include_2board_8h_a6c39f11e65b175d5a9385b76c7d5e3c2}{remove\+\_\+out\+\_\+of\+\_\+game\+\_\+card}} (\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} \texorpdfstring{$\ast$}{*}b, \mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}} c)
+\begin{DoxyCompactList}\small\item\em Removes a card from the set of cards set aside. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Gestion du plateau de jeu. 
+
+
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{projet-prim_2include_2board_8h_ad003b32f47ccbf4e9557f3541af47789}\label{projet-prim_2include_2board_8h_ad003b32f47ccbf4e9557f3541af47789} 
+\index{board.h@{board.h}!board@{board}}
+\index{board@{board}!board.h@{board.h}}
+\doxysubsubsection{\texorpdfstring{board}{board}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} \mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}}}
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{projet-prim_2include_2board_8h_a3789de4f8804240c773f79cd20bc7925}\label{projet-prim_2include_2board_8h_a3789de4f8804240c773f79cd20bc7925} 
+\index{board.h@{board.h}!add\_out\_of\_game\_card@{add\_out\_of\_game\_card}}
+\index{add\_out\_of\_game\_card@{add\_out\_of\_game\_card}!board.h@{board.h}}
+\doxysubsubsection{\texorpdfstring{add\_out\_of\_game\_card()}{add\_out\_of\_game\_card()}}
+{\footnotesize\ttfamily void add\+\_\+out\+\_\+of\+\_\+game\+\_\+card (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} \texorpdfstring{$\ast$}{*}}]{b,  }\item[{\mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}}}]{c }\end{DoxyParamCaption})}
+
+
+
+Adds a card to the set of cards set aside. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em b} & The board to update. \\
+\hline
+{\em c} & The card to add. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{projet-prim_2include_2board_8h_a962b1fdc80d0ed66c9a2bcab0dc4575f}\label{projet-prim_2include_2board_8h_a962b1fdc80d0ed66c9a2bcab0dc4575f} 
+\index{board.h@{board.h}!add\_player\_to\_team@{add\_player\_to\_team}}
+\index{add\_player\_to\_team@{add\_player\_to\_team}!board.h@{board.h}}
+\doxysubsubsection{\texorpdfstring{add\_player\_to\_team()}{add\_player\_to\_team()}}
+{\footnotesize\ttfamily void add\+\_\+player\+\_\+to\+\_\+team (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} \texorpdfstring{$\ast$}{*}}]{b,  }\item[{int}]{team\+\_\+id,  }\item[{\mbox{\hyperlink{doxygen_2player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}}]{p }\end{DoxyParamCaption})}
+
+
+
+Adds a player to a team on the board. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em b} & The board where the player will be added. \\
+\hline
+{\em team\+\_\+id} & The team ID to which the player will be added. \\
+\hline
+{\em p} & The player to be added. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{projet-prim_2include_2board_8h_af0ecc455c8387d7fb325be3cc0716818}\label{projet-prim_2include_2board_8h_af0ecc455c8387d7fb325be3cc0716818} 
+\index{board.h@{board.h}!add\_team@{add\_team}}
+\index{add\_team@{add\_team}!board.h@{board.h}}
+\doxysubsubsection{\texorpdfstring{add\_team()}{add\_team()}}
+{\footnotesize\ttfamily void add\+\_\+team (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} \texorpdfstring{$\ast$}{*}}]{b }\end{DoxyParamCaption})}
+
+
+
+Adds a team to the board. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em b} & The board to which the team is added. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{projet-prim_2include_2board_8h_ac1a19a3cb28023c7ad7bcab1732b4ece}\label{projet-prim_2include_2board_8h_ac1a19a3cb28023c7ad7bcab1732b4ece} 
+\index{board.h@{board.h}!create\_board@{create\_board}}
+\index{create\_board@{create\_board}!board.h@{board.h}}
+\doxysubsubsection{\texorpdfstring{create\_board()}{create\_board()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} create\+\_\+board (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Creates an empty board. 
+
+\begin{DoxyReturn}{Returns}
+An empty board. 
+\end{DoxyReturn}
+\Hypertarget{projet-prim_2include_2board_8h_aa54852e4a7dfcb6df20ac3cbdef49f2e}\label{projet-prim_2include_2board_8h_aa54852e4a7dfcb6df20ac3cbdef49f2e} 
+\index{board.h@{board.h}!free\_board@{free\_board}}
+\index{free\_board@{free\_board}!board.h@{board.h}}
+\doxysubsubsection{\texorpdfstring{free\_board()}{free\_board()}}
+{\footnotesize\ttfamily void free\+\_\+board (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} \texorpdfstring{$\ast$}{*}}]{b }\end{DoxyParamCaption})}
+
+
+
+Frees the board. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em b} & The board to be freed. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{projet-prim_2include_2board_8h_acbd2d335776adb747a62a6437fcddba7}\label{projet-prim_2include_2board_8h_acbd2d335776adb747a62a6437fcddba7} 
+\index{board.h@{board.h}!get\_number\_of\_out\_of\_game\_cards@{get\_number\_of\_out\_of\_game\_cards}}
+\index{get\_number\_of\_out\_of\_game\_cards@{get\_number\_of\_out\_of\_game\_cards}!board.h@{board.h}}
+\doxysubsubsection{\texorpdfstring{get\_number\_of\_out\_of\_game\_cards()}{get\_number\_of\_out\_of\_game\_cards()}}
+{\footnotesize\ttfamily int get\+\_\+number\+\_\+of\+\_\+out\+\_\+of\+\_\+game\+\_\+cards (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}}}]{b }\end{DoxyParamCaption})}
+
+
+
+Gets the number of cards set aside. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em b} & The board to check. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The number of cards set aside. 
+\end{DoxyReturn}
+\Hypertarget{projet-prim_2include_2board_8h_abc9204dd527293044bb3f15eb4938c86}\label{projet-prim_2include_2board_8h_abc9204dd527293044bb3f15eb4938c86} 
+\index{board.h@{board.h}!get\_number\_of\_players\_in\_team@{get\_number\_of\_players\_in\_team}}
+\index{get\_number\_of\_players\_in\_team@{get\_number\_of\_players\_in\_team}!board.h@{board.h}}
+\doxysubsubsection{\texorpdfstring{get\_number\_of\_players\_in\_team()}{get\_number\_of\_players\_in\_team()}}
+{\footnotesize\ttfamily int get\+\_\+number\+\_\+of\+\_\+players\+\_\+in\+\_\+team (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}}}]{b,  }\item[{int}]{team\+\_\+id }\end{DoxyParamCaption})}
+
+
+
+Gets the number of players in a team. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em b} & The board to check. \\
+\hline
+{\em team\+\_\+id} & The team ID to check. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The number of players in the team. 
+\end{DoxyReturn}
+\Hypertarget{projet-prim_2include_2board_8h_a336cd8d02355c3a2bb85b851477f91ec}\label{projet-prim_2include_2board_8h_a336cd8d02355c3a2bb85b851477f91ec} 
+\index{board.h@{board.h}!get\_number\_of\_teams@{get\_number\_of\_teams}}
+\index{get\_number\_of\_teams@{get\_number\_of\_teams}!board.h@{board.h}}
+\doxysubsubsection{\texorpdfstring{get\_number\_of\_teams()}{get\_number\_of\_teams()}}
+{\footnotesize\ttfamily int get\+\_\+number\+\_\+of\+\_\+teams (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}}}]{b }\end{DoxyParamCaption})}
+
+
+
+Gets the number of teams on the board. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em b} & The board to check. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The number of teams. 
+\end{DoxyReturn}
+\Hypertarget{projet-prim_2include_2board_8h_aa4eb15d4dd4314e5c0ec86f176d28591}\label{projet-prim_2include_2board_8h_aa4eb15d4dd4314e5c0ec86f176d28591} 
+\index{board.h@{board.h}!get\_out\_of\_game\_card@{get\_out\_of\_game\_card}}
+\index{get\_out\_of\_game\_card@{get\_out\_of\_game\_card}!board.h@{board.h}}
+\doxysubsubsection{\texorpdfstring{get\_out\_of\_game\_card()}{get\_out\_of\_game\_card()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}} get\+\_\+out\+\_\+of\+\_\+game\+\_\+card (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}}}]{b,  }\item[{int}]{card\+\_\+index }\end{DoxyParamCaption})}
+
+
+
+Gets a card from the set aside by index. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em b} & The board to check. \\
+\hline
+{\em card\+\_\+index} & The index of the card. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The card at the given index. 
+\end{DoxyReturn}
+\Hypertarget{projet-prim_2include_2board_8h_af2ffc1cbf6af46494eebf18b866cac37}\label{projet-prim_2include_2board_8h_af2ffc1cbf6af46494eebf18b866cac37} 
+\index{board.h@{board.h}!get\_player@{get\_player}}
+\index{get\_player@{get\_player}!board.h@{board.h}}
+\doxysubsubsection{\texorpdfstring{get\_player()}{get\_player()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{doxygen_2player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} get\+\_\+player (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}}}]{b,  }\item[{int}]{team\+\_\+id,  }\item[{int}]{index\+\_\+player }\end{DoxyParamCaption})}
+
+
+
+Gets a player from a team by index. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em b} & The board to check. \\
+\hline
+{\em team\+\_\+id} & The team ID to check. \\
+\hline
+{\em index\+\_\+player} & The index of the player. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The player at the given index. 
+\end{DoxyReturn}
+\Hypertarget{projet-prim_2include_2board_8h_a608473a7e8d25a794d2a080fd6fe475a}\label{projet-prim_2include_2board_8h_a608473a7e8d25a794d2a080fd6fe475a} 
+\index{board.h@{board.h}!get\_score\_of\_team@{get\_score\_of\_team}}
+\index{get\_score\_of\_team@{get\_score\_of\_team}!board.h@{board.h}}
+\doxysubsubsection{\texorpdfstring{get\_score\_of\_team()}{get\_score\_of\_team()}}
+{\footnotesize\ttfamily int get\+\_\+score\+\_\+of\+\_\+team (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}}}]{b,  }\item[{int}]{team\+\_\+id }\end{DoxyParamCaption})}
+
+
+
+Gets the score of a team. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em b} & The board to check. \\
+\hline
+{\em team\+\_\+id} & The team ID to check. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The score of the team. 
+\end{DoxyReturn}
+\Hypertarget{projet-prim_2include_2board_8h_a6c39f11e65b175d5a9385b76c7d5e3c2}\label{projet-prim_2include_2board_8h_a6c39f11e65b175d5a9385b76c7d5e3c2} 
+\index{board.h@{board.h}!remove\_out\_of\_game\_card@{remove\_out\_of\_game\_card}}
+\index{remove\_out\_of\_game\_card@{remove\_out\_of\_game\_card}!board.h@{board.h}}
+\doxysubsubsection{\texorpdfstring{remove\_out\_of\_game\_card()}{remove\_out\_of\_game\_card()}}
+{\footnotesize\ttfamily void remove\+\_\+out\+\_\+of\+\_\+game\+\_\+card (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} \texorpdfstring{$\ast$}{*}}]{b,  }\item[{\mbox{\hyperlink{doxygen_2card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}}}]{c }\end{DoxyParamCaption})}
+
+
+
+Removes a card from the set of cards set aside. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em b} & The board to update. \\
+\hline
+{\em c} & The card to remove. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{projet-prim_2include_2board_8h_a6299cebf53858f532031e6883187b856}\label{projet-prim_2include_2board_8h_a6299cebf53858f532031e6883187b856} 
+\index{board.h@{board.h}!set\_score\_of\_team@{set\_score\_of\_team}}
+\index{set\_score\_of\_team@{set\_score\_of\_team}!board.h@{board.h}}
+\doxysubsubsection{\texorpdfstring{set\_score\_of\_team()}{set\_score\_of\_team()}}
+{\footnotesize\ttfamily void set\+\_\+score\+\_\+of\+\_\+team (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{doxygen_2board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} \texorpdfstring{$\ast$}{*}}]{b,  }\item[{int}]{team\+\_\+id,  }\item[{int}]{score }\end{DoxyParamCaption})}
+
+
+
+Sets the score of a team. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em b} & The board to update. \\
+\hline
+{\em team\+\_\+id} & The team ID to update. \\
+\hline
+{\em score} & The new score of the team. \\
+\hline
+\end{DoxyParams}
