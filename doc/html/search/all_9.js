@@ -1,9 +1,7 @@
 var searchData=
 [
-  ['play_5fcard_0',['play_card',['../doxygen_2player_8h.html#ac793301ca35ef7ddcfb12be9d3dc5bec',1,'play_card(player, card):&#160;player.h'],['../projet-prim_2include_2player_8h.html#ac793301ca35ef7ddcfb12be9d3dc5bec',1,'play_card(player, card):&#160;player.h']]],
-  ['player_1',['player',['../doxygen_2player_8h.html#a55a00cf7a7285a74c4fac087398398d7',1,'player:&#160;player.h'],['../projet-prim_2include_2player_8h.html#a55a00cf7a7285a74c4fac087398398d7',1,'player:&#160;player.h']]],
-  ['player_2eh_2',['player.h',['../doxygen_2player_8h.html',1,'(Global Namespace)'],['../projet-prim_2include_2player_8h.html',1,'(Global Namespace)']]],
-  ['principales_3',['principales',['../md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README.html#autotoc_md3',1,'Fonctionnalités principales'],['../md_README.html#autotoc_md10',1,'Fonctionnalités principales']]],
-  ['projet_4',['Documentation du projet',['../index.html',1,'']]],
-  ['projet_20jeu_20de_20cartes_5',['projet jeu de cartes',['../md__2mnt_2c_2Users_2vasan_2Nextcloud_2Ecole_2S2_2Projet_2doxygen_2vaspush_2README.html',1,'Projet Jeu de Cartes'],['../md_README.html',1,'Projet Jeu de Cartes']]]
+  ['readme_2emd_0',['README.md',['../README_8md.html',1,'']]],
+  ['remove_5fcard_5ffrom_5fhand_1',['remove_card_from_hand',['../player_8h.html#a22bc52b5bb963aec12ffbfe11e7ebd15',1,'player.h']]],
+  ['remove_5fout_5fof_5fgame_5fcard_2',['remove_out_of_game_card',['../board_8h.html#a6c39f11e65b175d5a9385b76c7d5e3c2',1,'board.h']]],
+  ['remove_5fplayed_5fcard_3',['remove_played_card',['../player_8h.html#aa32a9c89525472d185738423ffd7236f',1,'player.h']]]
 ];
