@@ -14,7 +14,7 @@ typedef struct board board;
 board create_board();
 
 /**
- * @brief Frees the board.
+ * @brief Free the board.
  * @param b The board to be freed.
  */
 void free_board(board *b);
@@ -44,7 +44,7 @@ void add_player_to_team(board *b, int team_id, player p);
  * @brief Gets the number of players in a team.
  * @param b The board to check.
  * @param team_id The team ID to check.
- * @return The number of players in the team.
+ * @return The number of the players in the team.
  */
 int get_number_of_players_in_team(board b, int team_id);
 
