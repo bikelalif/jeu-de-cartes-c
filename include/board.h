@@ -26,7 +26,7 @@ board create_board();
  * @brief Frees the board.
  * @param b The board to be freed.
  */
-void free_board(board b);
+void free_board(board *b);
 
 /**
  * @brief Adds a team to the board.
