@@ -13,9 +13,12 @@ Ce projet implémente un jeu de cartes avec gestion des joueurs, du plateau et d
 
 ## Fonctionnalités principales
 
-✔ Création et gestion des cartes et des joueurs.\n
-✔ Manipulation des cartes (ajout, suppression, jeu de cartes).\n
-✔ Affichage du plateau et interactions utilisateur.\n
+✔ Création et gestion des cartes et des joueurs.
+
+✔ Manipulation des cartes (ajout, suppression, jeu de cartes).
+
+✔ Affichage du plateau et interactions utilisateur.
+
 ✔ Gestion des paris et des tours de jeu.
 
 ## Compilation et exécution
