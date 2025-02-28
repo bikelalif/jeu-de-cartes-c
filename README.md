@@ -24,7 +24,7 @@ Ce projet implémente un jeu de cartes avec gestion des joueurs, du plateau et d
 ## Compilation et exécution
 
 Compiler avec :
-   make
+   `make`
 
 ## Documentation
 
