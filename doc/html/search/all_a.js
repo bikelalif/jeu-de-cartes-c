@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['set_5fscore_5fof_5fteam_0',['set_score_of_team',['../board_8h.html#a6299cebf53858f532031e6883187b856',1,'board.h']]],
-  ['set_5fslate_1',['set_slate',['../player_8h.html#a7fa91d599229c032bfcd4ce9a7661b60',1,'player.h']]],
-  ['set_5fvalue_2',['set_value',['../card_8h.html#a444a66c757a4205fbebef2e3e3ee60a3',1,'card.h']]],
-  ['structure_3',['Structure',['..//mnt/c/Users/vasan/Nextcloud/Ecole/S2/Projet/projet-prim/README.md#autotoc_md2',1,'']]]
+  ['readme_2emd_0',['README.md',['../README_8md.html',1,'']]],
+  ['remove_5fcard_5ffrom_5fhand_1',['remove_card_from_hand',['../player_8h.html#a22bc52b5bb963aec12ffbfe11e7ebd15',1,'player.h']]],
+  ['remove_5fout_5fof_5fgame_5fcard_2',['remove_out_of_game_card',['../board_8h.html#a6c39f11e65b175d5a9385b76c7d5e3c2',1,'board.h']]],
+  ['remove_5fplayed_5fcard_3',['remove_played_card',['../player_8h.html#aa32a9c89525472d185738423ffd7236f',1,'player.h']]]
 ];

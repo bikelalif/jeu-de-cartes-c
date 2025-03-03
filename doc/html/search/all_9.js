@@ -1,7 +1,8 @@
 var searchData=
 [
-  ['readme_2emd_0',['README.md',['../README_8md.html',1,'']]],
-  ['remove_5fcard_5ffrom_5fhand_1',['remove_card_from_hand',['../player_8h.html#a22bc52b5bb963aec12ffbfe11e7ebd15',1,'player.h']]],
-  ['remove_5fout_5fof_5fgame_5fcard_2',['remove_out_of_game_card',['../board_8h.html#a6c39f11e65b175d5a9385b76c7d5e3c2',1,'board.h']]],
-  ['remove_5fplayed_5fcard_3',['remove_played_card',['../player_8h.html#aa32a9c89525472d185738423ffd7236f',1,'player.h']]]
+  ['play_5fcard_0',['play_card',['../player_8h.html#ac793301ca35ef7ddcfb12be9d3dc5bec',1,'player.h']]],
+  ['player_1',['player',['../player_8h.html#a55a00cf7a7285a74c4fac087398398d7',1,'player.h']]],
+  ['player_2eh_2',['player.h',['../player_8h.html',1,'']]],
+  ['principales_3',['Fonctionnalités principales',['../index.html#autotoc_md3',1,'']]],
+  ['projet_20jeu_20de_20cartes_4',['Projet Jeu de Cartes',['../index.html',1,'']]]
 ];
