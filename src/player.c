@@ -1,89 +1,132 @@
 #include "../include/player.h"
-#include "stdio.h"
+#include <stdio.h>
+#include <stdlib.h> // Ajout nécessaire pour malloc et free
 #include "../include/card.h"
 
-//implémentation de liste chainées pour les cartes
-typedef struct listecarte{
+// Implémentation de liste chaînée pour les cartes
+typedef struct listecarte {
     card carte;
-    listecarte* next;
+    int index;
+    struct listecarte* next;
 } listecarte;
 
-//structure du joueur;
-typedef struct player_struct{
+// Fonction pour libérer une liste de cartes
+void free_card_list(listecarte* head) {
+    while (head != NULL) {
+        listecarte* temp = head;
+        head = head->next;
+        free(temp);
+    }
+}
+
+// Structure du joueur
+typedef struct player_struct {
     int id;
-    listecarte* hand_cards; //liste chainée qui contiens les cartes en main du joueur
-    listecarte* table_cards;//liste chainée qui contient les cartes posées sur la table par le joueur
-    char* pari;
-};
+    listecarte* hand_cards;  // Liste chaînée des cartes en main
+    listecarte* table_cards; // Liste chaînée des cartes posées sur la table
+    char* pari; // Ardoise, NULL si vide
+} player_struct;
 
-//liste des joueurs
-typedef struct listejoueur{
-    player joueur;
-    listejoueur* next;
-} listejoueur;
-
-//Initialisation de la liste de joueur
-listejoueur* liste_joueurs= NULL;
-
-//assimilation du player_struct* a player
+// Assimilation de `struct player_struct*` à `player`
 typedef struct player_struct* player;
 
-//Compteur d'id
+// Liste des joueurs
+typedef struct listejoueur {
+    player joueur;
+    struct listejoueur* next;
+} listejoueur;
+
+// Initialisation de la liste des joueurs
+listejoueur* liste_joueurs = NULL;
+
+// Compteur d'ID unique
 static int next_player_id = 1;
 
-//fonction qui permet de crée un joueur
-player create_player(){
-    player new =malloc(sizeof(struct player_struct));    
-    new->id=next_player_id++;
-    new->hand_cards=NULL;
-    new->table_cards=NULL;
-    new->pari="";
+// Fonction pour créer un joueur
+player create_player() {
+    player new = malloc(sizeof(struct player_struct));
+    new->id = next_player_id++;
+    new->hand_cards = NULL;
+    new->table_cards = NULL;
+    new->pari = NULL;
 
-    listejoueur* node=malloc(sizeof(listejoueur));
-    node->joueur=new;
-    node->next=liste_joueurs;
-    liste_joueurs=node;
+    // Ajouter à la liste des joueurs
+    listejoueur* node = malloc(sizeof(listejoueur));
+    node->joueur = new;
+    node->next = liste_joueurs;
+    liste_joueurs = node;
 
     return new;
 }
 
+// Fonction pour libérer la mémoire d'un joueur
+void free_player(player p) {
+    if (!p) return;
 
-//Fonction qui libére la mémoire allouée pour un joueur
-void free_player(player p){
+    // Supprimer le joueur de la liste chaînée
+    listejoueur* curr = liste_joueurs;
+    listejoueur* prev = NULL;
 
-    listejoueur* curr=liste_joueurs;
-    listejoueur* prev=NULL;
-    while(curr!=NULL){
-        if(curr->joueur==p){
-            if(prev==NULL){
-                liste_joueurs=curr->next;
+    while (curr != NULL) {
+        if (curr->joueur == p) {
+            if (prev == NULL) {
+                liste_joueurs = curr->next;
+            } else {
+                prev->next = curr->next;
             }
-            else{
-                prev->next=curr->next;
-            }
-            free(curr);
+            free_card_list(p->hand_cards);
+            free_card_list(p->table_cards);
+            if (p->pari) free(p->pari);
             free(p);
+            free(curr);
+            return;
         }
-
-        return -1;
+        prev = curr;
+        curr = curr->next;
     }
-    free(p);
 }
 
-//Fonction qui renvoie l'id d'un joueur
-int get_player_id(player p){
-    return p->id;
+// Fonction qui renvoie l'ID d'un joueur
+int get_player_id(player p) {
+    return p ? p->id : -1;
 }
 
-//Fonction qui renvoie le joueur associé à un id
-player get_player_by_id(int id){
-    listejoueur* temp= liste_joueurs;
-    while(temp != NULL ){
-        if (temp->joueur->id==id){
+// Fonction qui renvoie le joueur associé à un ID donné
+player get_player_by_id(int id) {
+    listejoueur* temp = liste_joueurs;
+    while (temp != NULL) {
+        if (temp->joueur->id == id) {
             return temp->joueur;
         }
-        temp=temp->next;
+        temp = temp->next;
     }
-    // à ce stade l'id est associé a aucun joueur.
-    exit(-1);
+    return NULL; // Aucun joueur trouvé
 }
+
+// Fonction pour ajouter une carte à la main d'un joueur
+void add_card_to_hand(player p, card c) {
+    // Création d'un nouveau nœud pour la carte
+    listecarte* node = malloc(sizeof(listecarte));
+    if (!node) return;  // Assurer que malloc n'a pas échoué
+
+    // Initialisation de l'index
+    int index = 0;
+    listecarte* temp = p->hand_cards;
+
+    if (!temp) {
+        // Si la main est vide
+        node->index = 0;
+    } else {
+            while (temp->next) {
+            temp = temp->next;
+            index++;
+        }
+        node->index = index + 1;
+    }
+
+    // Assignation de la carte et mise à jour des liens
+    node->carte = c;
+    node->next = p->hand_cards;
+    p->hand_cards = node;  // La nouvelle carte devient la première dans la liste
+}
+
