@@ -5,7 +5,7 @@
 #include "player.h"
 #include "card.h"
 
-typedef struct board board;
+typedef struct board* board;
 
 /**
  * @brief Creates an empty board.

@@ -2,7 +2,7 @@
 #define __CARD_H
 
 
-typedef struct card card;
+typedef struct card* card;
 
 /**
  * @brief Crée une carte vide avec un identifiant unique.
