@@ -1,6 +1,5 @@
     #include "../include/card.h"
     #include <stdlib.h>
-    #include <stdio.h>
 
     struct card {
         int id;
@@ -20,14 +19,12 @@
     card create_card() {
         card_node* new = malloc(sizeof(card_node));
         if (!new) {
-            fprintf(stderr, "Erreur d'allocation mémoire\n");
-            exit(1);
+            return -1;
         }
 
         new->carte = malloc(sizeof(struct card));;
         if (!(new->carte)) {
-            fprintf(stderr, "Erreur d'allocation mémoire\n");
-            exit(1);
+            return -1;
         }
 
         new->carte->id = next_card_id++;
@@ -58,7 +55,7 @@
             current = current->next;
         }
 
-        fprintf(stderr, "Carte d'id %d non trouvée\n", c->id);
+        return -1;
     }
 
 
@@ -79,7 +76,6 @@
         }
 
         //à ce stade la carte est non trouvée
-        fprintf(stderr, "La carte d'id %d n'existe pas\n", card_id);
         return NULL;
     }
 
@@ -91,8 +87,7 @@
     //fixer la valeur d'une carte
     void set_value(card c, int value){
         if(c==NULL){
-            fprintf(stderr,"Erreur: carte invalide\n");
-            exit(1);
+            return -1;
         }
         c->value=value;
     }
