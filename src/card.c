@@ -2,42 +2,37 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-struct card{
+struct card {
     int id;
     int value;
-
 };
 
-//On stock les carte dans une liste statique
-typedef struct card_node{
+// Liste chaînée des cartes
+typedef struct card_node {
     card carte;
-    card_node* next;
+    struct card_node* next;
 } card_node;
 
-//initialisation de la liste
-card_node* card_list= NULL;
-
-
-//Compteur pour l'id
+static card_node* card_list = NULL;
 static int next_card_id = 1;
 
-//On utilise un compteur pour avoir des id unique pour chaque cartes.
-card create_card(){
-    //création de la carte
-    card_node* new=malloc(sizeof(card_node));
-    if (!new){
+// Création d'une nouvelle carte
+card create_card() {
+    card_node* new = malloc(sizeof(card_node));
+    if (!new) {
         fprintf(stderr, "Erreur d'allocation mémoire\n");
         exit(1);
     }
 
-    new->carte.id=next_card_id++;
-    new->carte.value=0;
-    new->next=card_list;
-    card_list=new;
+    new->carte.id = next_card_id++;
+    new->carte.value = 0;  // Valeur initiale de la carte
+    new->next = card_list;
+    card_list = new;
 
-    return card_list->carte;
+    return new->carte;  // Retourne la carte
 }
 
+// Libération de la mémoire allouée pour une carte
 void free_card(card c) {
     card_node* prev = NULL;
     card_node* current = card_list;
@@ -45,14 +40,37 @@ void free_card(card c) {
     while (current != NULL) {
         if (current->carte.id == c.id) {
             if (prev == NULL) {
-                card_list = current->next;
+                card_list = current->next;  // Suppression de la tête de la liste
             } else {
-                prev->next = current->next;
+                prev->next = current->next;  // Délinkage de la carte
             }
-            free(current);
+            free(current);  // Libération de la mémoire
+            return;  // Terminer la fonction après avoir supprimé la carte
         }
         prev = current;
         current = current->next;
     }
-    fprintf(stderr, "Carte non trouvée\n");
+
+    fprintf(stderr, "Carte d'id %d non trouvée\n", c.id);
+}
+
+// Obtenir l'identifiant de la carte
+int get_card_id(card c) {
+    return c.id;
+}
+
+// Obtenir une carte par son identifiant
+card get_card_by_id(int card_id) {
+    card_node* temp = card_list;
+
+    while (temp != NULL) {
+        if (temp->carte.id == card_id) {
+            return temp->carte;
+        }
+        temp = temp->next;
+    }
+
+    // Carte non trouvée, message d'erreur et arrêt du programme
+    fprintf(stderr, "La carte d'id %d n'existe pas\n", card_id);
+    exit(1);  // Arrêt du programme
 }
