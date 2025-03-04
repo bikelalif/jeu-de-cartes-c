@@ -55,7 +55,7 @@
             current = current->next;
         }
 
-        return -1;
+        exit(-1);
     }
 
 
@@ -87,7 +87,7 @@
     //fixer la valeur d'une carte
     void set_value(card c, int value){
         if(c==NULL){
-            return -1;
+            exit(-1);
         }
         c->value=value;
     }

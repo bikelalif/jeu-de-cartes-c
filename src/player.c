@@ -15,6 +15,7 @@ void free_card_list(listecarte* head) {
     while (head != NULL) {
         listecarte* temp = head;
         head = head->next;
+        free_card(temp->carte);
         free(temp);
     }
 }
@@ -130,3 +131,59 @@ void add_card_to_hand(player p, card c) {
     p->hand_cards = node;  // La nouvelle carte devient la première dans la liste
 }
 
+//Fonction qui permet d'obtenir la taille ed la main d'un joueur
+int get_size_of_hand(player p){
+    listejoueur* temp=p->hand_cards;
+    int taille=0;
+    while(temp!=NULL){
+        taille+=1;
+        temp=temp->next;
+    }
+    return taille;
+}
+
+//Fonction qui permet d'obtenir la carte d'index card_index
+card get_card_in_hand(player p, int card_index){
+    listecarte* temp=p->hand_cards;
+    while(temp!=NULL){
+        if(temp->index==card_index){
+            return temp->carte;
+        }
+        temp=temp->next;
+    }
+    exit(-1);
+}
+
+void remove_card_from_hand(player p, card c){
+    listecarte* prev=NULL;
+    listecarte* curr=p->hand_cards;
+
+    if(curr->carte=c){
+        if(prev=NULL){
+            p->hand_cards=curr->next;
+        }
+        if(prev!=NULL){
+            prev->next=curr->next;
+        }
+        free(curr);
+    }
+    //à ce stade la carte est supprimé il suffit de réindexer
+    int compteur=0;
+    listecarte* temp=p->hand_cards;
+    while(temp!=NULL){
+        temp->index=compteur;
+        compteur++;
+        temp=temp->next;
+    }
+
+}
+
+//
+void play_card(player p, card c){
+    listecarte* node=malloc(sizeof(listecarte));
+    node->carte=c;
+    node->next=p->table_cards;
+    p->table_cards=node;
+
+    
+} 
