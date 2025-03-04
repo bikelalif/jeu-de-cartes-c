@@ -39,7 +39,7 @@
             return new->carte;
         }
 
-    // Libération de la mémoire allouée pour une carte
+// Libération de la mémoire allouée pour une carte
 void free_card(card c) {
 
     if (!c) {
@@ -58,13 +58,13 @@ void free_card(card c) {
                 prev->next = current->next;  // Délinkage de la carte
             }
             free(current->carte);
-            free(current);  // Libération de la mémoire
+            free(current);
             return;  // Terminer la fonction après avoir supprimé la carte (Comme l'id est unique)
         }
         prev = current;
         current = current->next;
     }
-        
+    fprintf(stderr, "Erreur: tentative de libération d'une carte qui n'existe pas.\n");    
 }
 
 
