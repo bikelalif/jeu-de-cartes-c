@@ -5,7 +5,7 @@
 #include "card.h"
 
 // Définition du type abstrait player.
-typedef void* player;
+typedef struct player* player;
 
 /**
  * @param nothing.
