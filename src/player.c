@@ -21,13 +21,12 @@
     }
 
     // Structure du joueur
-    struct player_struct {
+    struct player {
         int id;
         listecarte* hand_cards;  // Liste chaînée des cartes en main
         listecarte* table_cards; // Liste chaînée des cartes posées sur la table
         int pari; // 0 pour win, 1 pour loose et -1 si l'ardoise est vide
     };
-    typedef struct player_struct* myplayer;
 
     // Liste des joueurs
     typedef struct listejoueur {
@@ -43,7 +42,7 @@
 
     // Fonction pour créer un joueur
     player create_player() {
-        myplayer new = malloc(sizeof(struct player_struct));
+        player new = malloc(sizeof(struct player));
         if (!new) {
             fprintf(stderr, "Erreur d'allocation de mémoire pour un nouveau joueur.\n");
             exit(-1);
@@ -63,10 +62,9 @@
     }
 
     // Fonction pour libérer la mémoire d'un joueur
-    void free_player(player pp) {
-        myplayer p=(myplayer) pp;
-        if (!p) return;
-        
+    void free_player(player p) {
+        if (!p) return; //si p est vide
+
         // Libérer les cartes avant le joueur
         free_card_list(p->hand_cards);
         free_card_list(p->table_cards);
@@ -94,14 +92,14 @@
 
     // Fonction qui renvoie l'ID d'un joueur
     int get_player_id(player p) {
-        return ((myplayer) p)->id;
+        return p->id;
     }
 
     // Fonction qui renvoie le joueur associé à un ID donné
     player get_player_by_id(int id) {
         listejoueur* temp = liste_joueurs;
         while (temp != NULL) {
-            if(((myplayer) temp->joueur)->id==id){
+            if(temp->joueur->id==id){
                 return (player) temp->joueur;
             }
             temp = temp->next;
@@ -110,9 +108,8 @@
     }
 
     // Fonction pour ajouter une carte à la main d'un joueur
-    void add_card_to_hand(player pp, card c) {
-        myplayer p= (myplayer) pp;
-        // Création d'un nouveau nœud pour la carte
+    void add_card_to_hand(player p, card c) {
+        // Création d'un nouveau noeud pour la carte
         listecarte* node = malloc(sizeof(listecarte));
         if (!node) {
             fprintf(stderr, "Erreur d'allocation mémoire pour une carte.\n");
@@ -141,8 +138,7 @@
     }
 
     // Fonction qui permet d'obtenir la taille de la main d'un joueur
-    int get_size_of_hand(player pp){
-        myplayer p= (myplayer) pp;
+    int get_size_of_hand(player p){
         listecarte* temp = p->hand_cards;
         int taille = 0;
         while (temp != NULL) {
@@ -153,8 +149,7 @@
     }
 
     // Fonction qui permet d'obtenir la carte d'index card_index
-    card get_card_in_hand(player pp, int card_index){
-        myplayer p= (myplayer) pp;
+    card get_card_in_hand(player p, int card_index){
         listecarte* temp = p->hand_cards;
         while (temp != NULL) {
             if (temp->index == card_index) {
@@ -165,8 +160,7 @@
         return NULL; // Retourne NULL si la carte n'existe pas
     }
 
-    void remove_card_from_hand(player pp, card c) {
-        myplayer p= (myplayer) pp;
+    void remove_card_from_hand(player p, card c) {
         listecarte* prev = NULL;
         listecarte* curr = p->hand_cards;
         
@@ -196,8 +190,7 @@
     }
 
     // Fonction qui permet à un joueur de jouer une carte, elle effectue aucune vérification et ne met pas à jour la main du joueur
-    void play_card(player pp, card c) {
-        myplayer p= (myplayer) pp;
+    void play_card(player p, card c) {
         listecarte* node = malloc(sizeof(listecarte));
         if (!node) {
             fprintf(stderr, "Erreur d'allocation mémoire pour une carte.\n");
@@ -220,8 +213,7 @@
     }
 
     // Fonction qui retourne le nombre de cartes jouées par un joueur (posées sur la table)
-    int get_number_of_played_cards(player pp){
-        myplayer p= (myplayer) pp;
+    int get_number_of_played_cards(player p){
         int compte = 0;
         listecarte* temp = p->table_cards;
         while (temp != NULL) {
@@ -232,8 +224,7 @@
     }
 
     // Fonction qui permet d'obtenir la carte jouée par le joueur d'index card_index
-    card get_played_card(player pp, int card_index){
-        myplayer p= (myplayer) pp;
+    card get_played_card(player p, int card_index){
         listecarte* temp = p->table_cards;
         while (temp != NULL) {
             if (temp->index == card_index) {
@@ -244,8 +235,7 @@
         return NULL; // Retourne NULL si la carte n'existe pas
     }
 
-    void remove_played_card(player pp, card c){
-        myplayer p= (myplayer) pp;
+    void remove_played_card(player p, card c){
         listecarte* prev = NULL;
         listecarte* curr = p->table_cards;
         while (curr != NULL) {
@@ -273,14 +263,12 @@
     }
 
     // Fonction qui renvoie le pari effectué par le joueur, renvoie 0 pour win et 1 pour loose
-    int get_player_bet(player pp) {
-        myplayer p= (myplayer) pp;
+    int get_player_bet(player p){
         return p ? p->pari : -1;
     }
 
     // Fonction pour modifier le pari d'un joueur
-    void set_player_bet(player pp, int bet) {
-        myplayer p= (myplayer) pp;
+    void set_player_bet(player p, int bet) {
         if (p) {
             p->pari = bet;
         }
