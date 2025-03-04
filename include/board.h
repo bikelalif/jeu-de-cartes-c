@@ -17,13 +17,13 @@ board create_board();
  * @brief Frees the board.
  * @param b The board to be freed.
  */
-void free_board(board *b);
+void free_board(board b);
 
 /**
  * @brief Adds a team to the board.
  * @param b The board to which the team is added.
  */
-void add_team(board *b);
+void add_team(board b);
 
 /**
  * @brief Gets the number of teams on the board.
@@ -38,7 +38,7 @@ int get_number_of_teams(board b);
  * @param team_id The team ID to which the player will be added.
  * @param p The player to be added.
  */
-void add_player_to_team(board *b, int team_id, player p);
+void add_player_to_team(board b, int team_id, player p);
 
 /**
  * @brief Gets the number of players in a team.
@@ -71,14 +71,14 @@ int get_score_of_team(board b, int team_id);
  * @param team_id The team ID to update.
  * @param score The new score of the team.
  */
-void set_score_of_team(board *b, int team_id, int score);
+void set_score_of_team(board b, int team_id, int score);
 
 /**
  * @brief Adds a card to the set of cards set aside.
  * @param b The board to update.
  * @param c The card to add.
  */
-void add_out_of_game_card(board *b, card c);
+void add_out_of_game_card(board b, card c);
 
 /**
  * @brief Gets the number of cards set aside.
@@ -100,6 +100,6 @@ card get_out_of_game_card(board b, int card_index);
  * @param b The board to update.
  * @param c The card to remove.
  */
-void remove_out_of_game_card(board *b, card c);
+void remove_out_of_game_card(board b, card c);
 
 #endif
