@@ -40,76 +40,76 @@
         }
 
     // Libération de la mémoire allouée pour une carte
-    void free_card(card c) {
+void free_card(card c) {
 
-        if (!c) {
-            fprintf(stderr, "Erreur: tentative de libération d'une carte NULL.\n");
-            return ;
-        }
-
-        card_node* prev = NULL;
-        card_node* current = card_list;
-
-        while (current != NULL) {
-            if (current->carte->id == c->id) {
-                if (prev == NULL) {
-                    card_list = current->next; 
-                } else {
-                    prev->next = current->next;  // Délinkage de la carte
-                }
-                free(current->carte);
-                free(current);  // Libération de la mémoire
-                return NULL;  // Terminer la fonction après avoir supprimé la carte (Comme l'id est unique)
-            }
-            prev = current;
-            current = current->next;
-        }
-        
+    if (!c) {
+        fprintf(stderr, "Erreur: tentative de libération d'une carte NULL.\n");
+        return ;
     }
+
+    card_node* prev = NULL;
+    card_node* current = card_list;
+
+    while (current != NULL) {
+        if (current->carte->id == c->id) {
+            if (prev == NULL) {
+                card_list = current->next; 
+            } else {
+                prev->next = current->next;  // Délinkage de la carte
+            }
+            free(current->carte);
+            free(current);  // Libération de la mémoire
+            return;  // Terminer la fonction après avoir supprimé la carte (Comme l'id est unique)
+        }
+        prev = current;
+        current = current->next;
+    }
+        
+}
 
 
     // Obtenir l'identifiant de la carte
-    int get_card_id(card c) {
-        if (!c) {
-            fprintf(stderr, "Erreur: tentative d'accès à l'ID d'une carte NULL.\n");
-            return -1;
-        }
-    
-        return c->id;
+int get_card_id(card c) {
+    if (!c) {
+        fprintf(stderr, "Erreur: tentative d'accès à l'ID d'une carte NULL.\n");
+        return -1;
     }
+    
+    return c->id;
+}
 
     // Obtenir une carte par son identifiant
-    card get_card_by_id(int card_id) {
-        card_node* temp = card_list;
+card get_card_by_id(int card_id) {
+    card_node* temp = card_list;
 
-        while (temp != NULL) {
-            if (temp->carte->id == card_id) {
-                return temp->carte;
-            }
-            temp = temp->next;
+    while (temp != NULL) {
+        if (temp->carte->id == card_id) {
+            return temp->carte;
         }
+        temp = temp->next;
+    }
 
         //à ce stade la carte est non trouvée
-        fprintf(stderr,"la carte d'id %i n'existe pas",card_id);
-        return NULL;
-    }
+    fprintf(stderr,"la carte d'id %i n'existe pas",card_id);
+    return NULL;
+}
 
     //obtenir la valeur de la carte
-    int get_value(card c){
-        if (!c) {
-            fprintf(stderr, "Erreur: tentative d'accès à la valeur d'une carte NULL.\n");
-            return -1;
-        }
-    
-        return c->value;
+int get_value(card c){
+    if (!c) {
+        fprintf(stderr, "Erreur: tentative d'accès à la valeur d'une carte NULL.\n");
+        return -1;
     }
+    
+    return c->value;
+}
 
     //fixer la valeur d'une carte
-    void set_value(card c, int value){
-        if(c==NULL){
-            fprintf(stderr,"Erreur: tentative de modification d'une carte NULL.\n");
-            return;
-        }
-        c->value=value;
+void set_value(card c, int value){
+    if(c==NULL){
+        fprintf(stderr,"Erreur: tentative de modification d'une carte NULL.\n");
+        return;
     }
+    c->value=value;
+}
 
