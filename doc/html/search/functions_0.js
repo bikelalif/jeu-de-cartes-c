@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['add_5fcard_5fto_5fhand_0',['add_card_to_hand',['../player_8h.html#a8cc0b84c109d47a59304e54e23c8df2b',1,'player.h']]],
+  ['add_5fcard_5fto_5fhand_0',['add_card_to_hand',['../player_8h.html#a8cc0b84c109d47a59304e54e23c8df2b',1,'add_card_to_hand(player, card):&#160;player.c'],['../player_8c.html#a55d25470a267b9744776aed60240cb40',1,'add_card_to_hand(player pp, card c):&#160;player.c']]],
   ['add_5fout_5fof_5fgame_5fcard_1',['add_out_of_game_card',['../board_8h.html#a3789de4f8804240c773f79cd20bc7925',1,'board.h']]],
   ['add_5fplayer_5fto_5fteam_2',['add_player_to_team',['../board_8h.html#a962b1fdc80d0ed66c9a2bcab0dc4575f',1,'board.h']]],
   ['add_5fteam_3',['add_team',['../board_8h.html#af0ecc455c8387d7fb325be3cc0716818',1,'board.h']]],

@@ -1,0 +1,281 @@
+\doxysection{src/player.c File Reference}
+\hypertarget{player_8c}{}\label{player_8c}\index{src/player.c@{src/player.c}}
+{\ttfamily \#include "{}../include/player.\+h"{}}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include "{}../include/card.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structlistecarte}{listecarte}}
+\item 
+struct \mbox{\hyperlink{structplayer__struct}{player\+\_\+struct}}
+\item 
+struct \mbox{\hyperlink{structlistejoueur}{listejoueur}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef struct \mbox{\hyperlink{structlistecarte}{listecarte}} \mbox{\hyperlink{player_8c_a588318c5d033a43535ab91c28cd0b45b}{listecarte}}
+\item 
+typedef struct \mbox{\hyperlink{structplayer__struct}{player\+\_\+struct}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{player_8c_a6160c4fe5f7e5697435a2236bdb6d9c7}{myplayer}}
+\item 
+typedef struct \mbox{\hyperlink{structlistejoueur}{listejoueur}} \mbox{\hyperlink{player_8c_a1f6db9466fdc2abd67379227e3770f5e}{listejoueur}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{player_8c_a9c1fbf0895f508997debf55b4af0f41c}{free\+\_\+card\+\_\+list}} (\mbox{\hyperlink{structlistecarte}{listecarte}} \texorpdfstring{$\ast$}{*}head)
+\item 
+\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} \mbox{\hyperlink{player_8c_a321a6e6a8c48b62f819e95ffab721d71}{create\+\_\+player}} ()
+\item 
+void \mbox{\hyperlink{player_8c_a6b7e67d636ea027075e121db6a830b5c}{free\+\_\+player}} (\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} pp)
+\item 
+int \mbox{\hyperlink{player_8c_aa0f9f0f281b5ba3542ffa45746ba84bc}{get\+\_\+player\+\_\+id}} (\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} p)
+\item 
+\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} \mbox{\hyperlink{player_8c_ae38e273140f00340ffbcb7850e1fae7d}{get\+\_\+player\+\_\+by\+\_\+id}} (int id)
+\item 
+void \mbox{\hyperlink{player_8c_a55d25470a267b9744776aed60240cb40}{add\+\_\+card\+\_\+to\+\_\+hand}} (\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} pp, \mbox{\hyperlink{structcard}{card}} c)
+\item 
+int \mbox{\hyperlink{player_8c_a6227c5e8a81caab206d170c12a517e22}{get\+\_\+size\+\_\+of\+\_\+hand}} (\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} pp)
+\item 
+\mbox{\hyperlink{structcard}{card}} \mbox{\hyperlink{player_8c_aa58b0cc1f44f91cfbace769ebd32c52d}{get\+\_\+card\+\_\+in\+\_\+hand}} (\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} pp, int card\+\_\+index)
+\item 
+void \mbox{\hyperlink{player_8c_aff9e5f2fe46ac869a7e2f3c46f2dfd21}{remove\+\_\+card\+\_\+from\+\_\+hand}} (\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} pp, \mbox{\hyperlink{structcard}{card}} c)
+\item 
+void \mbox{\hyperlink{player_8c_a4c24b8bf1c7f473def6ed1685ecbbbe7}{play\+\_\+card}} (\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} pp, \mbox{\hyperlink{structcard}{card}} c)
+\item 
+int \mbox{\hyperlink{player_8c_a7555fc38643054a9b3907e689d177ce3}{get\+\_\+number\+\_\+of\+\_\+played\+\_\+cards}} (\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} pp)
+\item 
+\mbox{\hyperlink{structcard}{card}} \mbox{\hyperlink{player_8c_a9882ecd4390ec87e824bd3e60c10b7ef}{get\+\_\+played\+\_\+card}} (\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} pp, int card\+\_\+index)
+\item 
+void \mbox{\hyperlink{player_8c_a534e136c1c11ea8a7870017fe7088d83}{remove\+\_\+played\+\_\+card}} (\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} pp, \mbox{\hyperlink{structcard}{card}} c)
+\item 
+int \mbox{\hyperlink{player_8c_ab1b86afc26bddd573df4533e86df0188}{get\+\_\+player\+\_\+bet}} (\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} pp)
+\item 
+void \mbox{\hyperlink{player_8c_ac8347e6ce301ed1d2f848b7bd2d5c754}{set\+\_\+player\+\_\+bet}} (\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} pp, int bet)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structlistejoueur}{listejoueur}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{player_8c_a0a2fd35602fd4cc87037f6adbeaf7bc9}{liste\+\_\+joueurs}} = NULL
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Typedef Documentation}
+\Hypertarget{player_8c_a588318c5d033a43535ab91c28cd0b45b}\label{player_8c_a588318c5d033a43535ab91c28cd0b45b} 
+\index{player.c@{player.c}!listecarte@{listecarte}}
+\index{listecarte@{listecarte}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{listecarte}{listecarte}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structlistecarte}{listecarte}} \mbox{\hyperlink{structlistecarte}{listecarte}}}
+
+\Hypertarget{player_8c_a1f6db9466fdc2abd67379227e3770f5e}\label{player_8c_a1f6db9466fdc2abd67379227e3770f5e} 
+\index{player.c@{player.c}!listejoueur@{listejoueur}}
+\index{listejoueur@{listejoueur}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{listejoueur}{listejoueur}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structlistejoueur}{listejoueur}} \mbox{\hyperlink{structlistejoueur}{listejoueur}}}
+
+\Hypertarget{player_8c_a6160c4fe5f7e5697435a2236bdb6d9c7}\label{player_8c_a6160c4fe5f7e5697435a2236bdb6d9c7} 
+\index{player.c@{player.c}!myplayer@{myplayer}}
+\index{myplayer@{myplayer}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{myplayer}{myplayer}}
+{\footnotesize\ttfamily typedef struct \mbox{\hyperlink{structplayer__struct}{player\+\_\+struct}}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{player_8c_a6160c4fe5f7e5697435a2236bdb6d9c7}{myplayer}}}
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{player_8c_a55d25470a267b9744776aed60240cb40}\label{player_8c_a55d25470a267b9744776aed60240cb40} 
+\index{player.c@{player.c}!add\_card\_to\_hand@{add\_card\_to\_hand}}
+\index{add\_card\_to\_hand@{add\_card\_to\_hand}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{add\_card\_to\_hand()}{add\_card\_to\_hand()}}
+{\footnotesize\ttfamily void add\+\_\+card\+\_\+to\+\_\+hand (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}}]{pp,  }\item[{\mbox{\hyperlink{structcard}{card}}}]{c }\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & valid player and a valid card;\\
+\hline
+\end{DoxyParams}
+adds the card to the player\textquotesingle{}s hand; \begin{DoxyReturn}{Returns}
+the card is inserted at the end of the hand. 
+\end{DoxyReturn}
+\Hypertarget{player_8c_a321a6e6a8c48b62f819e95ffab721d71}\label{player_8c_a321a6e6a8c48b62f819e95ffab721d71} 
+\index{player.c@{player.c}!create\_player@{create\_player}}
+\index{create\_player@{create\_player}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{create\_player()}{create\_player()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} create\+\_\+player (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em nothing.} & \\
+\hline
+\end{DoxyParams}
+allocates memory for a new player. \begin{DoxyReturn}{Returns}
+a player initialized without cards in hand, without played cards and with an empty slate. 
+\end{DoxyReturn}
+\Hypertarget{player_8c_a9c1fbf0895f508997debf55b4af0f41c}\label{player_8c_a9c1fbf0895f508997debf55b4af0f41c} 
+\index{player.c@{player.c}!free\_card\_list@{free\_card\_list}}
+\index{free\_card\_list@{free\_card\_list}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{free\_card\_list()}{free\_card\_list()}}
+{\footnotesize\ttfamily void free\+\_\+card\+\_\+list (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structlistecarte}{listecarte}} \texorpdfstring{$\ast$}{*}}]{head }\end{DoxyParamCaption})}
+
+\Hypertarget{player_8c_a6b7e67d636ea027075e121db6a830b5c}\label{player_8c_a6b7e67d636ea027075e121db6a830b5c} 
+\index{player.c@{player.c}!free\_player@{free\_player}}
+\index{free\_player@{free\_player}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{free\_player()}{free\_player()}}
+{\footnotesize\ttfamily void free\+\_\+player (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}}]{pp }\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & layer previously created with create\+\_\+player;\\
+\hline
+\end{DoxyParams}
+frees all memory allocated for the player; \begin{DoxyReturn}{Returns}
+the player is no longer usable after this call. 
+\end{DoxyReturn}
+\Hypertarget{player_8c_aa58b0cc1f44f91cfbace769ebd32c52d}\label{player_8c_aa58b0cc1f44f91cfbace769ebd32c52d} 
+\index{player.c@{player.c}!get\_card\_in\_hand@{get\_card\_in\_hand}}
+\index{get\_card\_in\_hand@{get\_card\_in\_hand}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{get\_card\_in\_hand()}{get\_card\_in\_hand()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structcard}{card}} get\+\_\+card\+\_\+in\+\_\+hand (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}}]{pp,  }\item[{int}]{card\+\_\+index }\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & valid player and a valid card\+\_\+index within the hand size;\\
+\hline
+\end{DoxyParams}
+nothing; \begin{DoxyReturn}{Returns}
+the card located at the specified card\+\_\+index in the player\textquotesingle{}s hand. 
+\end{DoxyReturn}
+\Hypertarget{player_8c_a7555fc38643054a9b3907e689d177ce3}\label{player_8c_a7555fc38643054a9b3907e689d177ce3} 
+\index{player.c@{player.c}!get\_number\_of\_played\_cards@{get\_number\_of\_played\_cards}}
+\index{get\_number\_of\_played\_cards@{get\_number\_of\_played\_cards}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{get\_number\_of\_played\_cards()}{get\_number\_of\_played\_cards()}}
+{\footnotesize\ttfamily int get\+\_\+number\+\_\+of\+\_\+played\+\_\+cards (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}}]{pp }\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & valid player;\\
+\hline
+\end{DoxyParams}
+nothing; \begin{DoxyReturn}{Returns}
+the number of cards currently played on the table by the player. 
+\end{DoxyReturn}
+\Hypertarget{player_8c_a9882ecd4390ec87e824bd3e60c10b7ef}\label{player_8c_a9882ecd4390ec87e824bd3e60c10b7ef} 
+\index{player.c@{player.c}!get\_played\_card@{get\_played\_card}}
+\index{get\_played\_card@{get\_played\_card}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{get\_played\_card()}{get\_played\_card()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structcard}{card}} get\+\_\+played\+\_\+card (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}}]{pp,  }\item[{int}]{card\+\_\+index }\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & valid player and a valid card\+\_\+index within the played cards size;\\
+\hline
+\end{DoxyParams}
+nothing; \begin{DoxyReturn}{Returns}
+the card located at the specified card\+\_\+index in the player\textquotesingle{}s played cards. 
+\end{DoxyReturn}
+\Hypertarget{player_8c_ab1b86afc26bddd573df4533e86df0188}\label{player_8c_ab1b86afc26bddd573df4533e86df0188} 
+\index{player.c@{player.c}!get\_player\_bet@{get\_player\_bet}}
+\index{get\_player\_bet@{get\_player\_bet}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{get\_player\_bet()}{get\_player\_bet()}}
+{\footnotesize\ttfamily int get\+\_\+player\+\_\+bet (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}}]{pp }\end{DoxyParamCaption})}
+
+\Hypertarget{player_8c_ae38e273140f00340ffbcb7850e1fae7d}\label{player_8c_ae38e273140f00340ffbcb7850e1fae7d} 
+\index{player.c@{player.c}!get\_player\_by\_id@{get\_player\_by\_id}}
+\index{get\_player\_by\_id@{get\_player\_by\_id}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{get\_player\_by\_id()}{get\_player\_by\_id()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} get\+\_\+player\+\_\+by\+\_\+id (\begin{DoxyParamCaption}\item[{int}]{id }\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & valid integer identifier;\\
+\hline
+\end{DoxyParams}
+nothing; \begin{DoxyReturn}{Returns}
+the player associated with the given identifier. 
+\end{DoxyReturn}
+\Hypertarget{player_8c_aa0f9f0f281b5ba3542ffa45746ba84bc}\label{player_8c_aa0f9f0f281b5ba3542ffa45746ba84bc} 
+\index{player.c@{player.c}!get\_player\_id@{get\_player\_id}}
+\index{get\_player\_id@{get\_player\_id}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{get\_player\_id()}{get\_player\_id()}}
+{\footnotesize\ttfamily int get\+\_\+player\+\_\+id (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}}]{p }\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & valid player;\\
+\hline
+\end{DoxyParams}
+nothing; \begin{DoxyReturn}{Returns}
+the identifier associated with the player. 
+\end{DoxyReturn}
+\Hypertarget{player_8c_a6227c5e8a81caab206d170c12a517e22}\label{player_8c_a6227c5e8a81caab206d170c12a517e22} 
+\index{player.c@{player.c}!get\_size\_of\_hand@{get\_size\_of\_hand}}
+\index{get\_size\_of\_hand@{get\_size\_of\_hand}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{get\_size\_of\_hand()}{get\_size\_of\_hand()}}
+{\footnotesize\ttfamily int get\+\_\+size\+\_\+of\+\_\+hand (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}}]{pp }\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & valid player;\\
+\hline
+\end{DoxyParams}
+nothing; \begin{DoxyReturn}{Returns}
+the number of cards currently in the player\textquotesingle{}s hand. 
+\end{DoxyReturn}
+\Hypertarget{player_8c_a4c24b8bf1c7f473def6ed1685ecbbbe7}\label{player_8c_a4c24b8bf1c7f473def6ed1685ecbbbe7} 
+\index{player.c@{player.c}!play\_card@{play\_card}}
+\index{play\_card@{play\_card}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{play\_card()}{play\_card()}}
+{\footnotesize\ttfamily void play\+\_\+card (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}}]{pp,  }\item[{\mbox{\hyperlink{structcard}{card}}}]{c }\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & valid player and a valid card;\\
+\hline
+\end{DoxyParams}
+adds the card to the player\textquotesingle{}s played cards on the table; \begin{DoxyReturn}{Returns}
+the card is inserted at the played cards. 
+\end{DoxyReturn}
+\Hypertarget{player_8c_aff9e5f2fe46ac869a7e2f3c46f2dfd21}\label{player_8c_aff9e5f2fe46ac869a7e2f3c46f2dfd21} 
+\index{player.c@{player.c}!remove\_card\_from\_hand@{remove\_card\_from\_hand}}
+\index{remove\_card\_from\_hand@{remove\_card\_from\_hand}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{remove\_card\_from\_hand()}{remove\_card\_from\_hand()}}
+{\footnotesize\ttfamily void remove\+\_\+card\+\_\+from\+\_\+hand (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}}]{pp,  }\item[{\mbox{\hyperlink{structcard}{card}}}]{c }\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & valid player and a valid card;\\
+\hline
+\end{DoxyParams}
+removes the specified card from the player\textquotesingle{}s hand; \begin{DoxyReturn}{Returns}
+the cards in hand are reindexed to maintain contiguous indices. 
+\end{DoxyReturn}
+\Hypertarget{player_8c_a534e136c1c11ea8a7870017fe7088d83}\label{player_8c_a534e136c1c11ea8a7870017fe7088d83} 
+\index{player.c@{player.c}!remove\_played\_card@{remove\_played\_card}}
+\index{remove\_played\_card@{remove\_played\_card}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{remove\_played\_card()}{remove\_played\_card()}}
+{\footnotesize\ttfamily void remove\+\_\+played\+\_\+card (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}}]{pp,  }\item[{\mbox{\hyperlink{structcard}{card}}}]{c }\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & valid player and a card that exists in the player\textquotesingle{}s played cards;\\
+\hline
+\end{DoxyParams}
+removes the specified card from the player\textquotesingle{}s played cards; \begin{DoxyReturn}{Returns}
+the played cards are reindexed to maintain contiguous indices. 
+\end{DoxyReturn}
+\Hypertarget{player_8c_ac8347e6ce301ed1d2f848b7bd2d5c754}\label{player_8c_ac8347e6ce301ed1d2f848b7bd2d5c754} 
+\index{player.c@{player.c}!set\_player\_bet@{set\_player\_bet}}
+\index{set\_player\_bet@{set\_player\_bet}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{set\_player\_bet()}{set\_player\_bet()}}
+{\footnotesize\ttfamily void set\+\_\+player\+\_\+bet (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}}]{pp,  }\item[{int}]{bet }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{player_8c_a0a2fd35602fd4cc87037f6adbeaf7bc9}\label{player_8c_a0a2fd35602fd4cc87037f6adbeaf7bc9} 
+\index{player.c@{player.c}!liste\_joueurs@{liste\_joueurs}}
+\index{liste\_joueurs@{liste\_joueurs}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{liste\_joueurs}{liste\_joueurs}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structlistejoueur}{listejoueur}}\texorpdfstring{$\ast$}{*} liste\+\_\+joueurs = NULL}
+

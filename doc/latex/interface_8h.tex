@@ -6,15 +6,15 @@
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-void \mbox{\hyperlink{interface_8h_affc6321d599a148440f060eeacad23ce}{display\+\_\+board}} (\mbox{\hyperlink{board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} b)
+void \mbox{\hyperlink{interface_8h_affc6321d599a148440f060eeacad23ce}{display\+\_\+board}} (\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}} b)
 \begin{DoxyCompactList}\small\item\em Displays all information about the game board. This function will print details about the game board, including teams, scores, players\textquotesingle{} hands, bets, and any other relevant game data. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{interface_8h_a6342f0f477bb942dbaa8d79595c04ee2}{ask\+\_\+gamble}} (\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} p)
 \begin{DoxyCompactList}\small\item\em Asks the player for their bet. This function prompts the player to input their bet. The bet is encoded as an integer and returned by the function. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{interface_8h_af65dd4756757acb0769f186447d87229}{ask\+\_\+number\+\_\+of\+\_\+played\+\_\+cards}} (\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} p)
 \begin{DoxyCompactList}\small\item\em Asks the player how many cards they wish to play. This function prompts the player to input how many cards they wish to play in the current round. The number is returned as an integer. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}} \mbox{\hyperlink{interface_8h_a15473ab1d213269d9d60a288e36f3e1b}{ask\+\_\+card}} (\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} p)
+\mbox{\hyperlink{structcard}{card}} \mbox{\hyperlink{interface_8h_a15473ab1d213269d9d60a288e36f3e1b}{ask\+\_\+card}} (\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}} p)
 \begin{DoxyCompactList}\small\item\em Asks the player which card they wish to play. This function prompts the player to choose a card from their hand. The chosen card is then returned. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{interface_8h_a043485d068e12952dfd813ed41dec85f}{display\+\_\+end\+\_\+game}} (\mbox{\hyperlink{board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}} b)
+void \mbox{\hyperlink{interface_8h_a043485d068e12952dfd813ed41dec85f}{display\+\_\+end\+\_\+game}} (\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}} b)
 \begin{DoxyCompactList}\small\item\em Displays an end-\/of-\/game message with relevant information. This function will display a message indicating that the game has ended, including any relevant details such as scores, winners, and final remarks. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{interface_8h_ae1600cd97b24d3aae11128b55a440b57}{display\+\_\+message}} (char \texorpdfstring{$\ast$}{*}message)
 \begin{DoxyCompactList}\small\item\em Displays a custom message. This function prints a message to the console. The message is passed as a string argument to be displayed. \end{DoxyCompactList}\end{DoxyCompactItemize}
@@ -25,7 +25,7 @@ void \mbox{\hyperlink{interface_8h_ae1600cd97b24d3aae11128b55a440b57}{display\+\
 \index{interface.h@{interface.h}!ask\_card@{ask\_card}}
 \index{ask\_card@{ask\_card}!interface.h@{interface.h}}
 \doxysubsubsection{\texorpdfstring{ask\_card()}{ask\_card()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{card_8h_a2911aa6be169d66cd52b31114b2d1eaa}{card}} ask\+\_\+card (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}}]{p }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \mbox{\hyperlink{structcard}{card}} ask\+\_\+card (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}}]{p }\end{DoxyParamCaption})}
 
 
 
@@ -79,7 +79,7 @@ The number of cards the player wishes to play.
 \index{interface.h@{interface.h}!display\_board@{display\_board}}
 \index{display\_board@{display\_board}!interface.h@{interface.h}}
 \doxysubsubsection{\texorpdfstring{display\_board()}{display\_board()}}
-{\footnotesize\ttfamily void display\+\_\+board (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}}}]{b }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily void display\+\_\+board (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}}}]{b }\end{DoxyParamCaption})}
 
 
 
@@ -94,7 +94,7 @@ Displays all information about the game board. This function will print details 
 \index{interface.h@{interface.h}!display\_end\_game@{display\_end\_game}}
 \index{display\_end\_game@{display\_end\_game}!interface.h@{interface.h}}
 \doxysubsubsection{\texorpdfstring{display\_end\_game()}{display\_end\_game()}}
-{\footnotesize\ttfamily void display\+\_\+end\+\_\+game (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{board_8h_ad003b32f47ccbf4e9557f3541af47789}{board}}}]{b }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily void display\+\_\+end\+\_\+game (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}}}]{b }\end{DoxyParamCaption})}
 
 
 
