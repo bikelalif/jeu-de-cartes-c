@@ -20,14 +20,12 @@
         card create_card() {
             card_node* new = malloc(sizeof(card_node));
             if (!new) {
-                fprintf(stderr,"Erreur d'allocation");
                 return NULL;
             }
 
             new->carte = malloc(sizeof(struct card));
             if (!(new->carte)){
                 free(new);
-                fprintf(stderr,"Erreur d'allocation\n");
                 return NULL;
             }
 
@@ -43,7 +41,6 @@
 void free_card(card c) {
 
     if (!c) {
-        fprintf(stderr, "Erreur: tentative de libération d'une carte NULL.\n");
         return ;
     }
 
@@ -64,15 +61,13 @@ void free_card(card c) {
         prev = current;
         current = current->next;
     }
-    fprintf(stderr, "Erreur: tentative de libération d'une carte qui n'existe pas.\n");    
 }
 
 
     // Obtenir l'identifiant de la carte
 int get_card_id(card c) {
     if (!c) {
-        fprintf(stderr, "Erreur: tentative d'accès à l'ID d'une carte NULL.\n");
-        return -1;
+        return -1; //la carte n'existe pas
     }
     
     return c->id;
@@ -90,14 +85,12 @@ card get_card_by_id(int card_id) {
     }
 
         //à ce stade la carte est non trouvée
-    fprintf(stderr,"la carte d'id %i n'existe pas",card_id);
     return NULL;
 }
 
     //obtenir la valeur de la carte
 int get_value(card c){
     if (!c) {
-        fprintf(stderr, "Erreur: tentative d'accès à la valeur d'une carte NULL.\n");
         return -1;
     }
     
@@ -107,7 +100,6 @@ int get_value(card c){
     //fixer la valeur d'une carte
 void set_value(card c, int value){
     if(c==NULL){
-        fprintf(stderr,"Erreur: tentative de modification d'une carte NULL.\n");
         return;
     }
     c->value=value;
