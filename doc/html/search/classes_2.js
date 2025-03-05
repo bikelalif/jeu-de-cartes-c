@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['player_5fstruct_0',['player_struct',['../structplayer__struct.html',1,'']]]
+  ['listecarte_0',['listecarte',['../structlistecarte.html',1,'']]],
+  ['listejoueur_1',['listejoueur',['../structlistejoueur.html',1,'']]]
 ];

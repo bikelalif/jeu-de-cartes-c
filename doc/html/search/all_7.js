@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['hand_5fcards_0',['hand_cards',['../structplayer__struct.html#a245c513f3c2a4fc3482ce08a90d61070',1,'player_struct']]]
+  ['hand_5fcards_0',['hand_cards',['../structplayer.html#a54e2b55577f16bd596c1f44c6b100d40',1,'player']]]
 ];

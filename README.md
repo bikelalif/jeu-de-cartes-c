@@ -28,15 +28,11 @@ Compiler avec :
 
 ## Documentation
 
-La documentation se trouve dans le dossier `doc`
-
-## Documentation
-
-La documentation du projet est générée avec **Doxygen**.
+La documentation se trouve dans le dossier `doc`, elle est générée avec **Doxygen**.
 Pour la générer, exécute :
 
 ```sh
-doxygen ./doc/Doxyfile
+make doc
 ```
 
 Les fichiers HTML générés se trouvent dans le dossier `doc/html/` et peuvent être ouverts avec un navigateur.

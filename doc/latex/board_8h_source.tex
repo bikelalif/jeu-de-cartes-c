@@ -9,33 +9,33 @@
 \DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{player_8h}{player.h}}"{}}}
 \DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{card_8h}{card.h}}"{}}}
 \DoxyCodeLine{00007\ }
-\DoxyCodeLine{00008\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}}*\ \mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}};}
+\DoxyCodeLine{00008\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structboard}{board}}*\ \mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}};}
 \DoxyCodeLine{00009\ }
-\DoxyCodeLine{00014\ \mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}}\ \mbox{\hyperlink{board_8h_ac1a19a3cb28023c7ad7bcab1732b4ece}{create\_board}}();}
+\DoxyCodeLine{00014\ \mbox{\hyperlink{structboard}{board}}\ \mbox{\hyperlink{board_8h_ac1a19a3cb28023c7ad7bcab1732b4ece}{create\_board}}();}
 \DoxyCodeLine{00015\ }
-\DoxyCodeLine{00020\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{board_8h_aa54852e4a7dfcb6df20ac3cbdef49f2e}{free\_board}}(\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}}\ *b);}
+\DoxyCodeLine{00020\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{board_8h_acadfa9d303526ff66eda61e2d6f8d7c0}{free\_board}}(\mbox{\hyperlink{structboard}{board}}\ b);}
 \DoxyCodeLine{00021\ }
-\DoxyCodeLine{00026\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{board_8h_af0ecc455c8387d7fb325be3cc0716818}{add\_team}}(\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}}\ *b);}
+\DoxyCodeLine{00026\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{board_8h_a8f96b9d9b859a5916db4a6f8fe75c4ea}{add\_team}}(\mbox{\hyperlink{structboard}{board}}\ b);}
 \DoxyCodeLine{00027\ }
-\DoxyCodeLine{00033\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{board_8h_a336cd8d02355c3a2bb85b851477f91ec}{get\_number\_of\_teams}}(\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}}\ b);}
+\DoxyCodeLine{00033\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{board_8h_a336cd8d02355c3a2bb85b851477f91ec}{get\_number\_of\_teams}}(\mbox{\hyperlink{structboard}{board}}\ b);}
 \DoxyCodeLine{00034\ }
-\DoxyCodeLine{00041\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{board_8h_a962b1fdc80d0ed66c9a2bcab0dc4575f}{add\_player\_to\_team}}(\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}}\ *b,\ \textcolor{keywordtype}{int}\ team\_id,\ \mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}\ p);}
+\DoxyCodeLine{00041\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{board_8h_ac95cdd567ea44d1fda5e98cbda339f74}{add\_player\_to\_team}}(\mbox{\hyperlink{structboard}{board}}\ b,\ \textcolor{keywordtype}{int}\ team\_id,\ \mbox{\hyperlink{structplayer}{player}}\ p);}
 \DoxyCodeLine{00042\ }
-\DoxyCodeLine{00049\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{board_8h_abc9204dd527293044bb3f15eb4938c86}{get\_number\_of\_players\_in\_team}}(\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}}\ b,\ \textcolor{keywordtype}{int}\ team\_id);}
+\DoxyCodeLine{00049\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{board_8h_abc9204dd527293044bb3f15eb4938c86}{get\_number\_of\_players\_in\_team}}(\mbox{\hyperlink{structboard}{board}}\ b,\ \textcolor{keywordtype}{int}\ team\_id);}
 \DoxyCodeLine{00050\ }
-\DoxyCodeLine{00058\ \mbox{\hyperlink{player_8h_a55a00cf7a7285a74c4fac087398398d7}{player}}\ \mbox{\hyperlink{board_8h_af2ffc1cbf6af46494eebf18b866cac37}{get\_player}}(\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}}\ b,\ \textcolor{keywordtype}{int}\ team\_id,\ \textcolor{keywordtype}{int}\ index\_player);}
+\DoxyCodeLine{00058\ \mbox{\hyperlink{structplayer}{player}}\ \mbox{\hyperlink{board_8h_af2ffc1cbf6af46494eebf18b866cac37}{get\_player}}(\mbox{\hyperlink{structboard}{board}}\ b,\ \textcolor{keywordtype}{int}\ team\_id,\ \textcolor{keywordtype}{int}\ index\_player);}
 \DoxyCodeLine{00059\ }
-\DoxyCodeLine{00066\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{board_8h_a608473a7e8d25a794d2a080fd6fe475a}{get\_score\_of\_team}}(\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}}\ b,\ \textcolor{keywordtype}{int}\ team\_id);}
+\DoxyCodeLine{00066\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{board_8h_a608473a7e8d25a794d2a080fd6fe475a}{get\_score\_of\_team}}(\mbox{\hyperlink{structboard}{board}}\ b,\ \textcolor{keywordtype}{int}\ team\_id);}
 \DoxyCodeLine{00067\ }
-\DoxyCodeLine{00074\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{board_8h_a6299cebf53858f532031e6883187b856}{set\_score\_of\_team}}(\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}}\ *b,\ \textcolor{keywordtype}{int}\ team\_id,\ \textcolor{keywordtype}{int}\ score);}
+\DoxyCodeLine{00074\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{board_8h_abfd239fa2732362baba08109673ade2e}{set\_score\_of\_team}}(\mbox{\hyperlink{structboard}{board}}\ b,\ \textcolor{keywordtype}{int}\ team\_id,\ \textcolor{keywordtype}{int}\ score);}
 \DoxyCodeLine{00075\ }
-\DoxyCodeLine{00081\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{board_8h_a3789de4f8804240c773f79cd20bc7925}{add\_out\_of\_game\_card}}(\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}}\ *b,\ \mbox{\hyperlink{structcard}{card}}\ c);}
+\DoxyCodeLine{00081\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{board_8h_a730839c01b9d83144a188ec2c3bc007d}{add\_out\_of\_game\_card}}(\mbox{\hyperlink{structboard}{board}}\ b,\ \mbox{\hyperlink{structcard}{card}}\ c);}
 \DoxyCodeLine{00082\ }
-\DoxyCodeLine{00088\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{board_8h_acbd2d335776adb747a62a6437fcddba7}{get\_number\_of\_out\_of\_game\_cards}}(\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}}\ b);}
+\DoxyCodeLine{00088\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{board_8h_acbd2d335776adb747a62a6437fcddba7}{get\_number\_of\_out\_of\_game\_cards}}(\mbox{\hyperlink{structboard}{board}}\ b);}
 \DoxyCodeLine{00089\ }
-\DoxyCodeLine{00096\ \mbox{\hyperlink{structcard}{card}}\ \mbox{\hyperlink{board_8h_aa4eb15d4dd4314e5c0ec86f176d28591}{get\_out\_of\_game\_card}}(\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}}\ b,\ \textcolor{keywordtype}{int}\ card\_index);}
+\DoxyCodeLine{00096\ \mbox{\hyperlink{structcard}{card}}\ \mbox{\hyperlink{board_8h_aa4eb15d4dd4314e5c0ec86f176d28591}{get\_out\_of\_game\_card}}(\mbox{\hyperlink{structboard}{board}}\ b,\ \textcolor{keywordtype}{int}\ card\_index);}
 \DoxyCodeLine{00097\ }
-\DoxyCodeLine{00103\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{board_8h_a6c39f11e65b175d5a9385b76c7d5e3c2}{remove\_out\_of\_game\_card}}(\mbox{\hyperlink{board_8h_a0e519077ce1777734cf5f5e0e6b86f55}{board}}\ *b,\ \mbox{\hyperlink{structcard}{card}}\ c);}
+\DoxyCodeLine{00103\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{board_8h_a03b9ec7f306d968580df032359344d22}{remove\_out\_of\_game\_card}}(\mbox{\hyperlink{structboard}{board}}\ b,\ \mbox{\hyperlink{structcard}{card}}\ c);}
 \DoxyCodeLine{00104\ }
 \DoxyCodeLine{00105\ \textcolor{preprocessor}{\#endif}}
 
