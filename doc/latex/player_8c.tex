@@ -9,9 +9,9 @@
 \item 
 struct \mbox{\hyperlink{structlistecarte}{listecarte}}
 \item 
-struct \mbox{\hyperlink{structplayer}{player}}
-\item 
 struct \mbox{\hyperlink{structlistejoueur}{listejoueur}}
+\item 
+struct \mbox{\hyperlink{structplayer}{player}}
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Typedefs}
 \begin{DoxyCompactItemize}
@@ -49,9 +49,9 @@ int \mbox{\hyperlink{player_8c_af80b9f68e909895cd3b4a3f56f8ef0aa}{get\+\_\+numbe
 \item 
 void \mbox{\hyperlink{player_8c_a984f48015f571cf6308e1fb0b41617a8}{remove\+\_\+played\+\_\+card}} (\mbox{\hyperlink{structplayer}{player}} p, \mbox{\hyperlink{structcard}{card}} c)
 \item 
-int \mbox{\hyperlink{player_8c_a723062ee9b76ff36897ea29c8269b11c}{get\+\_\+player\+\_\+bet}} (\mbox{\hyperlink{structplayer}{player}} p)
+int \mbox{\hyperlink{player_8c_aabdd8473fc24f9e05f39d9e2f0480eb9}{get\+\_\+slate}} (\mbox{\hyperlink{structplayer}{player}} p)
 \item 
-void \mbox{\hyperlink{player_8c_a656b6e1cdb624d57edcc50a52d1fb9e3}{set\+\_\+player\+\_\+bet}} (\mbox{\hyperlink{structplayer}{player}} p, int bet)
+void \mbox{\hyperlink{player_8c_afd5fff77b58b68d6672b33da67132ce8}{set\+\_\+slate}} (\mbox{\hyperlink{structplayer}{player}} p, int pari)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Variables}
 \begin{DoxyCompactItemize}
@@ -166,12 +166,6 @@ the number of cards currently played on the table by the player.
 nothing; \begin{DoxyReturn}{Returns}
 the card located at the specified card\+\_\+index in the player\textquotesingle{}s played cards. 
 \end{DoxyReturn}
-\Hypertarget{player_8c_a723062ee9b76ff36897ea29c8269b11c}\label{player_8c_a723062ee9b76ff36897ea29c8269b11c} 
-\index{player.c@{player.c}!get\_player\_bet@{get\_player\_bet}}
-\index{get\_player\_bet@{get\_player\_bet}!player.c@{player.c}}
-\doxysubsubsection{\texorpdfstring{get\_player\_bet()}{get\_player\_bet()}}
-{\footnotesize\ttfamily int get\+\_\+player\+\_\+bet (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structplayer}{player}}}]{p }\end{DoxyParamCaption})}
-
 \Hypertarget{player_8c_ae38e273140f00340ffbcb7850e1fae7d}\label{player_8c_ae38e273140f00340ffbcb7850e1fae7d} 
 \index{player.c@{player.c}!get\_player\_by\_id@{get\_player\_by\_id}}
 \index{get\_player\_by\_id@{get\_player\_by\_id}!player.c@{player.c}}
@@ -213,6 +207,20 @@ the identifier associated with the player.
 \end{DoxyParams}
 nothing; \begin{DoxyReturn}{Returns}
 the number of cards currently in the player\textquotesingle{}s hand. 
+\end{DoxyReturn}
+\Hypertarget{player_8c_aabdd8473fc24f9e05f39d9e2f0480eb9}\label{player_8c_aabdd8473fc24f9e05f39d9e2f0480eb9} 
+\index{player.c@{player.c}!get\_slate@{get\_slate}}
+\index{get\_slate@{get\_slate}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{get\_slate()}{get\_slate()}}
+{\footnotesize\ttfamily int get\+\_\+slate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structplayer}{player}}}]{p }\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & valid player;\\
+\hline
+\end{DoxyParams}
+nothing; \begin{DoxyReturn}{Returns}
+the current bet written on the player\textquotesingle{}s slate as an integer. 
 \end{DoxyReturn}
 \Hypertarget{player_8c_a685b11938b0a79642013e5236a4f8889}\label{player_8c_a685b11938b0a79642013e5236a4f8889} 
 \index{player.c@{player.c}!play\_card@{play\_card}}
@@ -256,12 +264,20 @@ the cards in hand are reindexed to maintain contiguous indices.
 removes the specified card from the player\textquotesingle{}s played cards; \begin{DoxyReturn}{Returns}
 the played cards are reindexed to maintain contiguous indices. 
 \end{DoxyReturn}
-\Hypertarget{player_8c_a656b6e1cdb624d57edcc50a52d1fb9e3}\label{player_8c_a656b6e1cdb624d57edcc50a52d1fb9e3} 
-\index{player.c@{player.c}!set\_player\_bet@{set\_player\_bet}}
-\index{set\_player\_bet@{set\_player\_bet}!player.c@{player.c}}
-\doxysubsubsection{\texorpdfstring{set\_player\_bet()}{set\_player\_bet()}}
-{\footnotesize\ttfamily void set\+\_\+player\+\_\+bet (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structplayer}{player}}}]{p,  }\item[{int}]{bet }\end{DoxyParamCaption})}
+\Hypertarget{player_8c_afd5fff77b58b68d6672b33da67132ce8}\label{player_8c_afd5fff77b58b68d6672b33da67132ce8} 
+\index{player.c@{player.c}!set\_slate@{set\_slate}}
+\index{set\_slate@{set\_slate}!player.c@{player.c}}
+\doxysubsubsection{\texorpdfstring{set\_slate()}{set\_slate()}}
+{\footnotesize\ttfamily void set\+\_\+slate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structplayer}{player}}}]{p,  }\item[{int}]{pari }\end{DoxyParamCaption})}
 
+
+\begin{DoxyParams}{Parameters}
+{\em a} & valid player and a valid integer bet;\\
+\hline
+\end{DoxyParams}
+updates the player\textquotesingle{}s slate with the given bet; \begin{DoxyReturn}{Returns}
+the previous bet is replaced by the new one. 
+\end{DoxyReturn}
 
 
 \doxysubsection{Variable Documentation}

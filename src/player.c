@@ -1,14 +1,21 @@
 #include "../include/player.h"
 #include <stdio.h>
-#include <stdlib.h> // Ajout nécessaire pour malloc et free
+#include <stdlib.h> 
 #include "../include/card.h"
 
-// Implémentation de liste chaînée pour les cartes
+// Implémentation de liste chaînée pour les cartes et les joueurs
 typedef struct listecarte {
     card carte;
     int index;
     struct listecarte* next;
 } listecarte;
+
+// Liste des joueurs
+typedef struct listejoueur {
+    player joueur;
+    struct listejoueur* next;
+} listejoueur;
+
 
 // Fonction pour libérer une liste de cartes
 void free_card_list(listecarte* head) {
@@ -20,6 +27,14 @@ void free_card_list(listecarte* head) {
     }
 }
 
+// Compteur d'ID unique
+static int next_player_id = 1;
+
+// Initialisation de la liste des joueurs
+listejoueur* liste_joueurs = NULL;
+
+
+
 // Structure du joueur
 struct player {
     int id;
@@ -28,43 +43,39 @@ struct player {
     int pari; // 0 pour win, 1 pour loose et -1 si l'ardoise est vide
 };
 
-// Liste des joueurs
-typedef struct listejoueur {
-    player joueur;
-    struct listejoueur* next;
-} listejoueur;
-
-// Initialisation de la liste des joueurs
-listejoueur* liste_joueurs = NULL;
-
-// Compteur d'ID unique
-static int next_player_id = 1;
 
 // Fonction pour créer un joueur
 player create_player() {
     player new = malloc(sizeof(struct player));
     if (!new) {
-        exit(-1); //Erreur d'allocation
+        return NULL; //Erreur d'allocation
     }
+
+    listejoueur* node = malloc(sizeof(listejoueur));
+    if(!node){
+        free(new);
+        return NULL;
+    }
+
+    //initialisation du player
     new->id = next_player_id++;
     new->hand_cards = NULL;
     new->table_cards = NULL;
     new->pari = -1; //aucun pari
 
-    // Ajouter à la liste des joueurs
-    listejoueur* node = malloc(sizeof(listejoueur));
+    // Ajout du player à la liste des joueurs
     node->joueur = new;
     node->next = liste_joueurs;
     liste_joueurs = node;
 
-    return (player)new;
+    return new;
 }
 
 // Fonction pour libérer la mémoire d'un joueur
 void free_player(player p) {
     if (!p) return; //si p est vide
 
-    // Libérer les cartes avant le joueur
+    // Libérer les cartes avant le joueur pour éviter les fuites de mémoires
     free_card_list(p->hand_cards);
     free_card_list(p->table_cards);
     
@@ -72,14 +83,13 @@ void free_player(player p) {
     listejoueur* curr = liste_joueurs;
     listejoueur* prev = NULL;
     while (curr != NULL) {
-        if (curr->joueur == p) {
+        if (curr->joueur->id == p->id) {
             if (prev == NULL) {
                 liste_joueurs = curr->next;
             } else {
                 prev->next = curr->next;
             }
             free(curr); // Libérer le nœud de la liste des joueurs
-            break;
         }
         prev = curr;
         curr = curr->next;
@@ -108,6 +118,9 @@ player get_player_by_id(int id) {
 
 // Fonction pour ajouter une carte à la main d'un joueur
 void add_card_to_hand(player p, card c) {
+    if(!c || !p){
+        return; //carte ou player null
+    }
     // Création d'un nouveau noeud pour la carte
     listecarte* node = malloc(sizeof(listecarte));
     if (!node) {
@@ -131,8 +144,11 @@ void add_card_to_hand(player p, card c) {
 
     // Assignation de la carte et mise à jour des liens
     node->carte = c;
-    node->next = p->hand_cards;
-    p->hand_cards = node;  // La nouvelle carte devient la première dans la liste
+    node->next=NULL; //dernière carte.
+    //comme l'ordre est du plus plus ancien au plus recent il faut
+    //rajouter au dernier "node" la nouvelle carte
+    //à ce stade temp pointe sur la dernière carte de laliste
+    temp->next=node;
 }
 
 // Fonction qui permet d'obtenir la taille de la main d'un joueur
@@ -155,7 +171,7 @@ card get_card_in_hand(player p, int card_index){
         }
         temp = temp->next;
     }
-    return NULL; // Retourne NULL si la carte n'existe pas
+    return NULL; // Retourne NULL si la carte n'existe pas dans la main du joueur
 }
 
 void remove_card_from_hand(player p, card c) {
@@ -185,4 +201,81 @@ void remove_card_from_hand(player p, card c) {
         temp->index = index++;
         temp = temp->next;
     }
+}
+
+//Fonction qui ajoute une carte aux cartes jouées d'un joueur
+// /!\ cette fonction change seulement la liste des cartes jouées pas la main /!\ // 
+void play_card(player p, card c){
+    listecarte* new=malloc(sizeof(listecarte));
+
+    new->carte=c;
+
+    //get index:
+    int index=0;
+    listecarte* temp= p->table_cards;
+    while(temp->next!=NULL){
+        index++;
+        temp=temp->next;
+    }
+    new->index=temp->index+1;
+    // ajout en fin de liste
+    temp->next=new;
+}
+
+// Fonction qui retourne le nombre de carte jouées
+int get_number_of_played_cards(player p){
+    int count;
+    listecarte* temp= p->table_cards;
+    while(temp!=NULL){
+        count++;
+        temp=temp->next;
+    }
+    return count;
+}
+
+// Fonction qui retourne la carte d'index card_index
+// jouée par un player p
+card get_played_card(player p, int card_index){
+    listecarte* temp=p->table_cards;
+    while(temp!=NULL){
+        if(temp->index==card_index){
+            return temp->carte;
+        }
+        temp=temp->next;
+    }
+    //à ce stade la carte n'est pas trouvée    
+    return NULL;
+}
+
+// Fonction qui retire une carte c des cartes jouées par le player p
+void remove_played_card(player p, card c){
+    listecarte* prev=NULL;
+    listecarte* curr=p->table_cards;
+    while(curr!=NULL){
+        if(curr->carte==c){
+            if(prev==NULL){
+                p->table_cards=curr->next;
+            }
+            else{
+                prev->next=curr->next;
+            }
+            free(curr->carte);
+            free_card(curr->carte);
+        }
+
+        curr=curr->next;
+    }
+}
+// Fonction qui retourne le pari d'un joueur
+int get_slate(player p){
+    return p->pari;
+}
+
+// Fonction qui permet de fixer le pari d'un joueur
+void set_slate(player p, int pari){
+    //si le pari est différent de 0 ou 1: erreur
+    if(pari!=0 && pari!=1){
+        return;
+    }
+    p->pari=pari;
 }
