@@ -134,21 +134,19 @@ void add_card_to_hand(player p, card c) {
     if (!temp) {
         // Si la main est vide
         node->index = 0;
+        p->hand_cards=node;
     } else {
         while (temp->next) {
             temp = temp->next;
             index++;
         }
         node->index = index + 1;
+        temp->next=node;
     }
 
     // Assignation de la carte et mise à jour des liens
     node->carte = c;
     node->next=NULL; //dernière carte.
-    //comme l'ordre est du plus plus ancien au plus recent il faut
-    //rajouter au dernier "node" la nouvelle carte
-    //à ce stade temp pointe sur la dernière carte de laliste
-    temp->next=node;
 }
 
 // Fonction qui permet d'obtenir la taille de la main d'un joueur
