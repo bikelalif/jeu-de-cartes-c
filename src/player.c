@@ -183,8 +183,6 @@ void remove_card_from_hand(player p, card c) {
             } else {
                 prev->next = curr->next; // Liens de la carte précédente
             }
-            free(curr->carte); // Libération de la carte
-            free(curr); // Libération du nœud
             break;
         }
     
@@ -215,7 +213,7 @@ void play_card(player p, card c){
         index++;
         tempinx=tempinx->next;
     }
-    new->index=tempinx->index+1;
+    new->index=index+1;
     new->next=NULL;
     // ajout en fin de liste
     listecarte* temp= p->table_cards;
