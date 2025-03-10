@@ -216,8 +216,14 @@ void play_card(player p, card c){
         temp=temp->next;
     }
     new->index=temp->index+1;
+    new->next=NULL;
     // ajout en fin de liste
-    temp->next=new;
+    if(!temp){
+        temp->next=new;
+    }
+    else{
+        p->table_cards=new;
+    }
 }
 
 // Fonction qui retourne le nombre de carte jouées
