@@ -93,7 +93,6 @@ void remove_out_of_game_card(board b, card c){
     int i = 0;
     while(b->out_of_game_cards[i] != c){
         if (i == b->num_out_of_game_cards - 1){
-            printf("Erreur: la carte ne se trouve pas dans les cartes mises de côté.\n");
             return;
         }
         new_list[i] = b->out_of_game_cards[i];
