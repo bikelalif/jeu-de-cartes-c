@@ -209,16 +209,20 @@ void play_card(player p, card c){
     new->carte=c;
 
     //get index:
-    int index=0;
-    listecarte* temp= p->table_cards;
-    while(temp->next!=NULL){
+    int index=-1 ; //car l'index commence à 0
+    listecarte* tempinx= p->table_cards;
+    while(tempinx!=NULL){
         index++;
-        temp=temp->next;
+        tempinx=tempinx->next;
     }
-    new->index=temp->index+1;
+    new->index=tempinx->index+1;
     new->next=NULL;
     // ajout en fin de liste
+    listecarte* temp= p->table_cards;
     if(!temp){
+        while(temp->next!=NULL){
+            temp=temp->next;
+        }
         temp->next=new;
     }
     else{
