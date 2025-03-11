@@ -27,6 +27,6 @@ clean:
 
 # Générer la documentation avec Doxygen
 doc:
-	make doc
+	doxygen ./doc/Doxyfile
 
 
