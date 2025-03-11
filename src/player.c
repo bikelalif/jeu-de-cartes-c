@@ -266,7 +266,6 @@ void remove_played_card(player p, card c){
                 prev->next=curr->next;
             }
             free(curr->carte);
-            free_card(curr->carte);
         }
 
         curr=curr->next;
