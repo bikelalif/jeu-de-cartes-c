@@ -1,6 +1,6 @@
 #include "../include/board.h"
-#include "player.c"
-#include "card.c"
+#include "../include/card.h"
+#include "../include/player.h"
 #include <stdlib.h>
 #include <stdio.h>
 
