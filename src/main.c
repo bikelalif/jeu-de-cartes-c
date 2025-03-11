@@ -56,8 +56,8 @@ int main() {
     for (int i = 0; i < nombre_de_permutations; i++) {
 
         // On choisit les indices des deux cartes aléatoirement.
-        int index_card_1 = rand_up_to(nombre_de_permutations-1);
-        int index_card_2 = rand_up_to(nombre_de_permutations-1);
+        int index_card_1 = rand_up_to(19);
+        int index_card_2 = rand_up_to(19);
 
         // On intervertie la position des deux cartes dans le paquêt de cartes.
         card tmp = cards[index_card_1];
@@ -92,7 +92,7 @@ int main() {
         }
 
         // On affiche l'étât actuel du jeu.
-        display_board(game_board);
+        //display_board(game_board);
 
         for (int i = 0; i < 4; i++) {
             // On demande au joueurs son pari.
