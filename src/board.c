@@ -79,7 +79,7 @@ void set_score_of_team(board b, int team_id, int score){
 void add_out_of_game_card(board b, card c){
     int size = b->num_out_of_game_cards + 1;
     b->num_out_of_game_cards = size;
-    b->out_of_game_cards = realloc(b->out_of_game_cards, size);
+    b->out_of_game_cards = realloc(b->out_of_game_cards, size * sizeof(card));
     b->out_of_game_cards[size-1] = c;
 }
 
