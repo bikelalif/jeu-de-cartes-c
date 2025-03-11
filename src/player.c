@@ -230,7 +230,7 @@ void play_card(player p, card c){
 
 // Fonction qui retourne le nombre de carte jouées
 int get_number_of_played_cards(player p){
-    int count;
+    int count=0;
     listecarte* temp= p->table_cards;
     while(temp!=NULL){
         count++;
