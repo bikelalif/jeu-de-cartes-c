@@ -1,4 +1,6 @@
 #include "../include/board.h"
+#include "player.c"
+#include "card.c"
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -13,6 +15,7 @@ struct board{
 
 board create_board(){
     board b =  malloc(sizeof(struct board));
+    b->teams = NULL;
     b->num_teams = 0;
     b->team_sizes = NULL;
     b->team_scores = NULL;
@@ -36,13 +39,13 @@ void add_team(board b){
     //augmente le nombre d'équipe de 1
     b->num_teams = num_teams;
     //ajoute une équipe vide à la liste d'équipe
-    b->teams = realloc(b->teams, num_teams);
+    b->teams = realloc(b->teams, num_teams * sizeof(player*));
     b->teams[id] = NULL;
     //ajoute le score de 0 à l'équipe correspondante 
-    b->team_scores = realloc(b->team_scores, num_teams);
+    b->team_scores = realloc(b->team_scores, num_teams * sizeof(int));
     b->team_scores[id] = 0;
     //Fixe à 0 la taille de l'équipe
-    b->team_sizes = realloc(b->team_sizes, num_teams);
+    b->team_sizes = realloc(b->team_sizes, num_teams * sizeof(int));
     b->team_sizes[id] = 0;
 }
 
@@ -53,7 +56,7 @@ int get_number_of_teams(board b){
 void add_player_to_team(board b, int team_id, player p){
     int size = b->team_sizes[team_id] + 1;
     b->team_sizes[team_id] = size;
-    b->teams[team_id] = realloc(b->teams[team_id], size);
+    b->teams[team_id] = realloc(b->teams[team_id], size * sizeof(player));
     b->teams[team_id][size - 1] = p;
 }
 
@@ -88,16 +91,19 @@ card get_out_of_game_card(board b, int card_index){
     return b->out_of_game_cards[card_index];
 }
 
-void remove_out_of_game_card(board b, card c){
-    card* new_list = malloc(sizeof(card) * b->num_out_of_game_cards);
-    int i = 0;
-    while(b->out_of_game_cards[i] != c){
-        if (i == b->num_out_of_game_cards - 1){
-            return;
+
+void remove_out_of_game_card(board b, card c) {
+    int new_size = b->num_out_of_game_cards - 1;
+    card* new_list = malloc(new_size * sizeof(card));
+
+    int i, j = 0;
+    for (i = 0; i < b->num_out_of_game_cards; i++) {
+        if (b->out_of_game_cards[i] != c) {
+            new_list[j++] = b->out_of_game_cards[i];
         }
-        new_list[i] = b->out_of_game_cards[i];
-        i+=1;
     }
+
     free(b->out_of_game_cards);
     b->out_of_game_cards = new_list;
+    b->num_out_of_game_cards = new_size;
 }
