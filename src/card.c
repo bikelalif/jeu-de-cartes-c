@@ -40,6 +40,7 @@ card create_card() {
 // Libération de la mémoire allouée pour une carte
 void free_card(card c) {
 
+//c est null
 if (!c) {
     return ;
 }

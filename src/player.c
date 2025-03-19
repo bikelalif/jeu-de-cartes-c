@@ -84,15 +84,20 @@ void free_player(player p) {
     listejoueur* prev = NULL;
     while (curr != NULL) {
         if (curr->joueur->id == p->id) {
+            listejoueur* temp=curr;
             if (prev == NULL) {
                 liste_joueurs = curr->next;
             } else {
                 prev->next = curr->next;
             }
-            free(curr); // Libérer le nœud de la liste des joueurs
+            curr=curr->next;
+            free(temp); // Libérer le nœud de la liste des joueurs
+
         }
-        prev = curr;
-        curr = curr->next;
+        else{
+            prev = curr;
+            curr = curr->next;
+        }
     }
     
     // Libérer la mémoire du joueur
@@ -134,6 +139,7 @@ void add_card_to_hand(player p, card c) {
     if (!temp) {
         // Si la main est vide
         node->index = 0;
+        node->next=NULL;
         p->hand_cards=node;
     } else {
         while (temp->next) {
@@ -178,26 +184,29 @@ void remove_card_from_hand(player p, card c) {
     
     while (curr != NULL) {
         if (curr->carte == c) {
+            listecarte* temp = curr;
             if (prev == NULL) {
-                p->hand_cards = curr->next; // La carte est au début de la liste
+                p->hand_cards = curr->next;  // La carte est au début de la liste
             } else {
-                prev->next = curr->next; // Liens de la carte précédente
+                prev->next = curr->next;     // Relie l'élément précédent au suivant
             }
-            break;
+            curr = curr->next;  // Avance 'curr'
+            free(temp);
+        } else {
+            prev = curr;        // Avance 'prev' lorsqu'on supprime pas de carte
+            curr = curr->next;  // Avance 'curr'
         }
-    
-        prev = curr;
-        curr = curr->next;
     }
-    
+
     // Réindexation des cartes restantes
     int index = 0;
-    listecarte* temp = p->hand_cards;
-    while (temp != NULL) {
-        temp->index = index++;
-        temp = temp->next;
+    listecarte* temp1 = p->hand_cards;
+    while (temp1 != NULL) {
+        temp1->index = index++;
+        temp1 = temp1->next;
     }
 }
+
 
 //Fonction qui ajoute une carte aux cartes jouées d'un joueur
 // /!\ cette fonction change seulement la liste des cartes jouées pas la main /!\ // 
@@ -217,7 +226,7 @@ void play_card(player p, card c){
     new->next=NULL;
     // ajout en fin de liste
     listecarte* temp= p->table_cards;
-    if(!temp){
+    if(temp!=NULL){
         while(temp->next!=NULL){
             temp=temp->next;
         }
@@ -257,18 +266,20 @@ card get_played_card(player p, int card_index){
 void remove_played_card(player p, card c){
     listecarte* prev=NULL;
     listecarte* curr=p->table_cards;
-    while(curr!=NULL){
-        if(curr->carte==c){
-            if(prev==NULL){
-                p->table_cards=curr->next;
+    while (curr != NULL) {
+        if (curr->carte == c) {
+            listecarte* temp = curr; 
+            if (prev == NULL) {
+                p->table_cards = curr->next;
+            } else {
+                prev->next = curr->next;
             }
-            else{
-                prev->next=curr->next;
-            }
-            free(curr->carte);
+            curr = curr->next; 
+            free(temp);
+        } else {
+            prev = curr;
+            curr = curr->next;
         }
-
-        curr=curr->next;
     }
 }
 // Fonction qui retourne le pari d'un joueur
