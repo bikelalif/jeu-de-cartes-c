@@ -293,3 +293,4 @@ void set_slate(player p, int pari){
     }
     p->pari=pari;
 }
+//

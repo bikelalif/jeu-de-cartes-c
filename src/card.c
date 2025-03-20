@@ -14,6 +14,8 @@ typedef struct card_node {
 } card_node;
 
 static card_node* card_list = NULL;
+// /!\ Le sujet n'importe pas la valeur initiale de l'id,
+// je fixe alors le compteur à 1 //
 static int next_card_id = 1;
 
 // Création d'une nouvelle carte
