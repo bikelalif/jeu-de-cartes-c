@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="UTF-8"?><project name="projet_informatique" company="" webLink="http://" view-date="2025-02-17" view-index="0" gantt-divider-location="351" resource-divider-location="300" version="3.3.3316" locale="fr_FR">
+<?xml version="1.0" encoding="UTF-8"?><project name="projet_informatique" company="" webLink="http://" view-date="2025-02-17" view-index="0" gantt-divider-location="467" resource-divider-location="300" version="3.3.3316" locale="fr_FR">
     <description/>
-    <view zooming-state="default:2" id="gantt-chart">
-        <field id="tpd3" name="Nom" width="200" order="0"/>
-        <field id="tpd4" name="Date de début" width="75" order="1"/>
-        <field id="tpd5" name="Date de fin" width="75" order="2"/>
+    <view zooming-state="default:4" id="gantt-chart">
+        <field id="tpd3" name="Nom" width="266" order="0"/>
+        <field id="tpd4" name="Date de début" width="100" order="1"/>
+        <field id="tpd5" name="Date de fin" width="100" order="2"/>
         <field id="tpd15" name="Notes" width="20" order="3"/>
         <option id="filter.completedTasks" value="false"/>
         <option id="filter.dueTodayTasks" value="false"/>
@@ -38,14 +38,73 @@
             <taskproperty id="tpd8" name="coordinator" type="default" valuetype="text"/>
             <taskproperty id="tpd9" name="predecessorsr" type="default" valuetype="text"/>
         </taskproperties>
-        <task id="2" uid="d0acf86b717b47a3a6422224174eba58" name="A.1" meeting="false" start="2025-02-24" duration="1" complete="0" expand="true">
-            <depend id="3" type="2" difference="0" hardness="Strong"/>
-            <depend id="4" type="2" difference="0" hardness="Strong"/>
-            <depend id="5" type="2" difference="0" hardness="Strong"/>
+        <task id="8" uid="dfe7ff7bf39d416aa28addef1d901d65" name="A" meeting="false" start="2025-02-24" duration="5" complete="0" expand="true">
+            <depend id="9" type="2" difference="0" hardness="Strong"/>
+            <task id="2" uid="d0acf86b717b47a3a6422224174eba58" name="A.1" meeting="false" start="2025-02-24" duration="1" complete="0" expand="true">
+                <depend id="3" type="2" difference="0" hardness="Strong"/>
+                <depend id="4" type="2" difference="0" hardness="Strong"/>
+                <depend id="5" type="2" difference="0" hardness="Strong"/>
+            </task>
+            <task id="3" uid="9b9357c043c94ec7b44e43f1b1db69ef" name="A.2" meeting="false" start="2025-02-25" duration="4" complete="0" expand="true"/>
+            <task id="5" uid="eedc56e552b44d6f9edea4a9fc0211a6" name="A.4" meeting="false" start="2025-02-25" duration="4" complete="0" expand="true"/>
+            <task id="4" uid="895ef9281dba449d9c1e2e44ff55e313" name="A.3" meeting="false" start="2025-02-25" duration="4" complete="0" expand="true"/>
         </task>
-        <task id="3" uid="9b9357c043c94ec7b44e43f1b1db69ef" name="A.2" meeting="false" start="2025-02-25" duration="4" complete="0" expand="true"/>
-        <task id="5" uid="eedc56e552b44d6f9edea4a9fc0211a6" name="A.4" meeting="false" start="2025-02-25" duration="4" complete="0" expand="true"/>
-        <task id="4" uid="895ef9281dba449d9c1e2e44ff55e313" name="A.3" meeting="false" start="2025-02-25" duration="4" complete="0" expand="true"/>
+        <task id="9" uid="320ddd3b76414be0b094491f163088d6" name="B" meeting="false" start="2025-03-03" duration="15" complete="0" expand="true">
+            <task id="10" uid="0fa9d34525f445b3982b036f01a154d3" name="B1" meeting="false" start="2025-03-03" duration="15" complete="0" expand="true"/>
+            <task id="11" uid="5fc45fad00d04bb896f0d18132d15a18" name="B2" meeting="false" start="2025-03-03" duration="15" complete="0" expand="true"/>
+            <task id="12" uid="c27102b7579e44acaaed1cf2138c515e" name="B3" meeting="false" start="2025-03-03" duration="15" complete="0" expand="true"/>
+            <task id="13" uid="8206aa0be2124ba9bd1b668277706183" name="B4" meeting="false" start="2025-03-03" duration="15" complete="0" expand="true"/>
+        </task>
+        <task id="14" uid="07388edc8e574415b9511e91f3a5d449" name="C" meeting="false" start="2025-02-17" duration="1" complete="0" expand="false">
+            <task id="15" uid="183fbf37163540dd977a6c1de3500875" name="C1" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="16" uid="b42fb5823c5843c7a8f3ad6e243e63a4" name="C2" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="17" uid="d975ccdf7419487dbdd4645a87cb78f1" name="C3" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="18" uid="833fa4750e33413c8d49f6ac7d6de550" name="C4" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="19" uid="b37f32c029df4c71b0db10bd82758c31" name="C5" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="20" uid="6f4d8de3ef674ccd917708476ce52ce3" name="C6" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="21" uid="77b3a937a08e4a4784c5eb0b6e522155" name="C7" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="22" uid="15490660a78f4287999af984a2722ac7" name="C8" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="23" uid="8562e1d9436949939e92eadc4c729d86" name="C9" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="24" uid="a896cfb4a8a44f1aaaa3196785b6c665" name="C10" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="25" uid="fff927ac160b44c29b6cc5718a21d128" name="C11" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="26" uid="4bdff7fdf5f142ad9a80bdafcd79b8ec" name="C12" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+        </task>
+        <task id="27" uid="99fe224ae7dd4641a71cbae42f423b40" name="D" meeting="false" start="2025-02-17" duration="1" complete="0" expand="false">
+            <task id="28" uid="f202bd2fdd6c429c8ce6abf08b2bc435" name="D1" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="29" uid="ecbbd9ad3c074415856e179cb01208ef" name="D2" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+        </task>
+        <task id="30" uid="c8bf59e544a54dde9303ab450fb44655" name="E" meeting="false" start="2025-02-17" duration="1" complete="0" expand="false">
+            <task id="31" uid="bcd2cd5307694f6c9a15a5a5640bdf32" name="E1" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="32" uid="2912c73190154eecbbb20efbb5825435" name="E2" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="33" uid="cd6740a9a0da459b9f7b099b37a3afc4" name="E3" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="34" uid="f81335827dda4f49a8d6982ea203f9c6" name="E4" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+        </task>
+        <task id="35" uid="325af1316d344994a9595fabdb93d6f0" name="F" meeting="false" start="2025-02-17" duration="1" complete="0" expand="false">
+            <task id="36" uid="92c29fe97f59429fb79073d4a26f0ac4" name="F1" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="37" uid="b6ae3df0471a4d7c9521da467bb8a8c2" name="F2" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="38" uid="839a4f07c0e34d51810f34cd80692c49" name="F3" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="39" uid="9e8bc36548344b7aa2fd86caf8cd7cc5" name="F4" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="40" uid="257e01a8a0ec45c881d39649a08924e9" name="F5" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="41" uid="a4fcc0a6409440a4a5301171eecb86ad" name="F6" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="42" uid="b23e9d5d825248a48c7290c9cc66d2c3" name="F7" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="43" uid="e69e478fa41e429d9ebb89c26c74d722" name="F8" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+        </task>
+        <task id="44" uid="4805cca8b95a492095ff478dc2506097" name="G" meeting="false" start="2025-02-17" duration="1" complete="0" expand="false">
+            <task id="45" uid="dbd9475866a4486796f4d91c975e80bf" name="G1" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="46" uid="f61582a4e8934ed58091f7c1064bbc0b" name="G2" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+        </task>
+        <task id="47" uid="59a8cc100aac4c7497c3a6b1c4113a30" name="H" meeting="false" start="2025-02-17" duration="1" complete="0" expand="false">
+            <task id="48" uid="510f3f90324c41f880393e86a90859af" name="H1" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="49" uid="c1d209d9faa54d218d9998fd22949cd3" name="H2" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="50" uid="f5a98a46e2b74e96bd822280f229b051" name="H3" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="51" uid="1e920bc9de9549bead42461397e6e79b" name="H4" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+        </task>
+        <task id="52" uid="220453f334984560a86c76f878c59ad4" name="I" meeting="false" start="2025-02-17" duration="1" complete="0" expand="false">
+            <task id="53" uid="276f303e11b34552a83f49dc436b749d" name="I1" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="54" uid="da76e85cb02f4b85ba8a91cefaa4f57f" name="I2" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="55" uid="bafcc85e48244a05ba1bdc17d24d1dea" name="I3" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+            <task id="56" uid="0a4cda0224e141bf8b6d2e17c0e248bb" name="I4" meeting="false" start="2025-02-17" duration="1" complete="0" expand="true"/>
+        </task>
     </tasks>
     <resources>
         <resource id="0" name="BALAKUMAR" function="Default:0" contacts="" phone=""/>
@@ -55,9 +114,13 @@
     </resources>
     <allocations>
         <allocation task-id="2" resource-id="0" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="12" resource-id="0" function="Default:0" responsible="true" load="100.0"/>
         <allocation task-id="3" resource-id="1" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="13" resource-id="1" function="Default:0" responsible="true" load="100.0"/>
         <allocation task-id="5" resource-id="2" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="11" resource-id="2" function="Default:0" responsible="true" load="100.0"/>
         <allocation task-id="4" resource-id="3" function="Default:0" responsible="true" load="100.0"/>
+        <allocation task-id="10" resource-id="3" function="Default:0" responsible="true" load="100.0"/>
     </allocations>
     <vacations/>
     <previous/>
