@@ -73,7 +73,7 @@ player create_player() {
 
 // Fonction pour libérer la mémoire d'un joueur
 void free_player(player p) {
-    if (!p) return; //si p est vide
+    if (!p) return; // Si p est vide
 
     // Libérer les cartes avant le joueur pour éviter les fuites de mémoires
     free_card_list(p->hand_cards);
@@ -84,25 +84,25 @@ void free_player(player p) {
     listejoueur* prev = NULL;
     while (curr != NULL) {
         if (curr->joueur->id == p->id) {
-            listejoueur* temp=curr;
+            listejoueur* temp = curr;
             if (prev == NULL) {
-                liste_joueurs = curr->next;
+                liste_joueurs = curr->next; // Le joueur est en tête de liste
             } else {
-                prev->next = curr->next;
+                prev->next = curr->next; // Relier le précédent au suivant
             }
-            curr=curr->next;
+            curr = curr->next; // Passer au suivant
             free(temp); // Libérer le nœud de la liste des joueurs
-
-        }
-        else{
-            prev = curr;
-            curr = curr->next;
+        } else {
+            prev = curr; // Si ce n'est pas le joueur à supprimer, continuer la liste
+            curr = curr->next; // Passer au suivant
         }
     }
-    
+
     // Libérer la mémoire du joueur
     free(p);
 }
+
+
 
 // Fonction qui renvoie l'ID d'un joueur
 int get_player_id(player p) {
@@ -139,7 +139,6 @@ void add_card_to_hand(player p, card c) {
     if (!temp) {
         // Si la main est vide
         node->index = 0;
-        node->next=NULL;
         p->hand_cards=node;
     } else {
         while (temp->next) {
@@ -184,58 +183,57 @@ void remove_card_from_hand(player p, card c) {
     
     while (curr != NULL) {
         if (curr->carte == c) {
-            listecarte* temp = curr;
             if (prev == NULL) {
-                p->hand_cards = curr->next;  // La carte est au début de la liste
+                p->hand_cards = curr->next; // La carte est au début de la liste
             } else {
-                prev->next = curr->next;     // Relie l'élément précédent au suivant
+                prev->next = curr->next; // Liens de la carte précédente
             }
-            curr = curr->next;  // Avance 'curr'
-            free(temp);
-        } else {
-            prev = curr;        // Avance 'prev' lorsqu'on supprime pas de carte
-            curr = curr->next;  // Avance 'curr'
+            break;
         }
+    
+        prev = curr;
+        curr = curr->next;
     }
-
+    
     // Réindexation des cartes restantes
     int index = 0;
-    listecarte* temp1 = p->hand_cards;
-    while (temp1 != NULL) {
-        temp1->index = index++;
-        temp1 = temp1->next;
+    listecarte* temp = p->hand_cards;
+    while (temp != NULL) {
+        temp->index = index++;
+        temp = temp->next;
     }
 }
-
 
 //Fonction qui ajoute une carte aux cartes jouées d'un joueur
 // /!\ cette fonction change seulement la liste des cartes jouées pas la main /!\ // 
-void play_card(player p, card c){
-    listecarte* new=malloc(sizeof(listecarte));
+void play_card(player p, card c) {
+    // Création du nouveau noeud pour la carte
+    listecarte* new = malloc(sizeof(listecarte));
+    new->carte = c;
 
-    new->carte=c;
-
-    //get index:
-    int index=-1 ; //car l'index commence à 0
-    listecarte* tempinx= p->table_cards;
-    while(tempinx!=NULL){
+    // Calcul de l'index
+    int index = 0;
+    listecarte* tempinx = p->table_cards;
+    while (tempinx != NULL) {
         index++;
-        tempinx=tempinx->next;
+        tempinx = tempinx->next;
     }
-    new->index=index+1;
-    new->next=NULL;
-    // ajout en fin de liste
-    listecarte* temp= p->table_cards;
-    if(temp!=NULL){
-        while(temp->next!=NULL){
-            temp=temp->next;
+    new->index = index;
+    new->next = NULL;
+
+    // Si la liste est vide, on insère directement le nouveau noeud
+    if (p->table_cards == NULL) {
+        p->table_cards = new;
+    } else {
+        // Sinon, on parcourt la liste jusqu'à la fin et on ajoute le noeud
+        listecarte* temp = p->table_cards;
+        while (temp->next != NULL) {
+            temp = temp->next;
         }
-        temp->next=new;
-    }
-    else{
-        p->table_cards=new;
+        temp->next = new;
     }
 }
+
 
 // Fonction qui retourne le nombre de carte jouées
 int get_number_of_played_cards(player p){

@@ -39,27 +39,29 @@ card create_card() {
 
 // Libération de la mémoire allouée pour une carte
 void free_card(card c) {
-
-//c est null
-if (!c) {
-    return ;
-}
-
-card_node* prev = NULL;
-card_node* current = card_list;
-
-while (current != NULL) {
-    if (current->carte->id == c->id) {
-        if (prev == NULL) {
-            card_list = current->next; 
-        } else {
-            prev->next = current->next;  // Délinkage de la carte
-        }
-        free(current->carte);
-        free(current);
+    if (c == NULL) {
+        return;
     }
-    prev = current;
-    current = current->next;
+
+    card_node* prev = NULL;
+    card_node* current = card_list;
+
+    while (current != NULL) {
+        if (current->carte->id == c->id) {
+            card_node* temp = current;
+            if (prev == NULL) {
+                card_list = current->next;
+            } else {
+                prev->next = current->next;
+            }
+            current = current->next;  // Avance avant la libération
+            free(temp->carte);         // Libérer la carte
+            free(temp);                // Libérer le noeud de la liste
+            return;                    // Sortir immédiatement après avoir libéré la carte
+        } else {
+            prev = current;
+            current = current->next;
+        }
     }
 }
 
