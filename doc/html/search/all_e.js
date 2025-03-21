@@ -5,6 +5,7 @@ var searchData=
   ['player_2',['player',['../structplayer.html',1,'player'],['../player_8h.html#a8433279578a597ff4cadcfe8bfdeb398',1,'player:&#160;player.h']]],
   ['player_2ec_3',['player.c',['../player_8c.html',1,'']]],
   ['player_2eh_4',['player.h',['../player_8h.html',1,'']]],
-  ['principales_5',['Fonctionnalités principales',['../index.html#autotoc_md3',1,'']]],
-  ['projet_20jeu_20de_20cartes_6',['Projet Jeu de Cartes',['../index.html',1,'']]]
+  ['principales_5',['🚀 Fonctionnalités principales',['../index.html#autotoc_md3',1,'']]],
+  ['projet_6',['📂 Structure du projet',['../index.html#autotoc_md2',1,'']]],
+  ['projet_20jeu_20de_20cartes_7',['🎴 Projet Jeu de Cartes',['../index.html',1,'']]]
 ];
