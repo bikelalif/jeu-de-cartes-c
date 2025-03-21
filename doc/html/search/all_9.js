@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['jeu_20de_20cartes_0',['🎴 Projet Jeu de Cartes',['../index.html',1,'']]],
-  ['joueur_1',['joueur',['../structlistejoueur.html#af5d3b99366a820c1b73098f53df2efcc',1,'listejoueur']]]
+  ['liste_5fjoueurs_0',['liste_joueurs',['../player_8c.html#a0a2fd35602fd4cc87037f6adbeaf7bc9',1,'player.c']]],
+  ['listecarte_1',['listecarte',['../structlistecarte.html',1,'listecarte'],['../player_8c.html#a588318c5d033a43535ab91c28cd0b45b',1,'listecarte:&#160;player.c']]],
+  ['listejoueur_2',['listejoueur',['../structlistejoueur.html',1,'listejoueur'],['../player_8c.html#a1f6db9466fdc2abd67379227e3770f5e',1,'listejoueur:&#160;player.c']]]
 ];

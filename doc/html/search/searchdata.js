@@ -1,12 +1,11 @@
 var indexSectionsWithContent =
 {
-  0: "abcdefghijlmnoprstv⚙🎴📂📌📖🔨🚀🧹",
+  0: "abcdfghijlmnoprstv",
   1: "bclp",
-  2: "bcimpr",
+  2: "bcimp",
   3: "acdfgmprs",
   4: "chijlnoptv",
-  5: "bclp",
-  6: "cdjp🎴"
+  5: "bclp"
 };
 
 var indexSectionNames =
@@ -16,8 +15,7 @@ var indexSectionNames =
   2: "files",
   3: "functions",
   4: "variables",
-  5: "typedefs",
-  6: "pages"
+  5: "typedefs"
 };
 
 var indexSectionLabels =
@@ -27,7 +25,6 @@ var indexSectionLabels =
   2: "Files",
   3: "Functions",
   4: "Variables",
-  5: "Typedefs",
-  6: "Pages"
+  5: "Typedefs"
 };
 

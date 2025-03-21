@@ -1,8 +1,6 @@
 var searchData=
 [
-  ['rand_5fup_5fto_0',['rand_up_to',['../main_8c.html#a8573569299d7bac3157876ca435975e6',1,'main.c']]],
-  ['readme_2emd_1',['README.md',['../README_8md.html',1,'']]],
-  ['remove_5fcard_5ffrom_5fhand_2',['remove_card_from_hand',['../player_8h.html#a22bc52b5bb963aec12ffbfe11e7ebd15',1,'remove_card_from_hand(player, card):&#160;player.c'],['../player_8c.html#a7b43410cfa48cbefc476d92d2ab24894',1,'remove_card_from_hand(player p, card c):&#160;player.c']]],
-  ['remove_5fout_5fof_5fgame_5fcard_3',['remove_out_of_game_card',['../board_8h.html#a03b9ec7f306d968580df032359344d22',1,'remove_out_of_game_card(board b, card c):&#160;board.c'],['../board_8c.html#a03b9ec7f306d968580df032359344d22',1,'remove_out_of_game_card(board b, card c):&#160;board.c']]],
-  ['remove_5fplayed_5fcard_4',['remove_played_card',['../player_8h.html#aa32a9c89525472d185738423ffd7236f',1,'remove_played_card(player, card):&#160;player.c'],['../player_8c.html#a984f48015f571cf6308e1fb0b41617a8',1,'remove_played_card(player p, card c):&#160;player.c']]]
+  ['set_5fscore_5fof_5fteam_0',['set_score_of_team',['../board_8h.html#abfd239fa2732362baba08109673ade2e',1,'set_score_of_team(board b, int team_id, int score):&#160;board.c'],['../board_8c.html#abfd239fa2732362baba08109673ade2e',1,'set_score_of_team(board b, int team_id, int score):&#160;board.c']]],
+  ['set_5fslate_1',['set_slate',['../player_8h.html#a7fa91d599229c032bfcd4ce9a7661b60',1,'set_slate(player, int):&#160;player.c'],['../player_8c.html#afd5fff77b58b68d6672b33da67132ce8',1,'set_slate(player p, int pari):&#160;player.c']]],
+  ['set_5fvalue_2',['set_value',['../card_8h.html#a444a66c757a4205fbebef2e3e3ee60a3',1,'set_value(card c, int value):&#160;card.c'],['../card_8c.html#a444a66c757a4205fbebef2e3e3ee60a3',1,'set_value(card c, int value):&#160;card.c']]]
 ];
