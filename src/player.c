@@ -1,7 +1,6 @@
 #include "../include/player.h"
 #include <stdio.h>
 #include <stdlib.h> 
-#include "../include/card.h"
 
 // Implémentation de liste chaînée pour les cartes et les joueurs
 typedef struct listecarte {
