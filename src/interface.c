@@ -80,8 +80,9 @@ card ask_card(player p) {
     scanf("%d", &index);
     if(index != -1){
         card carte_choisie = get_card_in_hand(p,index);
+        return carte_choisie;
     }
-    return carte_choisie;
+    return NULL;
 }
 
 void display_message(char *message) {
