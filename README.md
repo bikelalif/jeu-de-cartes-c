@@ -32,10 +32,10 @@ make
 Une fois le projet compilé, exécutez l'exécutable du jeu en utilisant cette commande :
 ```./bin/projet```
 
-##📖 Générer la documentation
+## 📖 Générer la documentation
 La documentation du projet est générée avec Doxygen. Pour la créer, exécutez la commande suivante dans le terminal :
 ```make doc```
 
-##🧹 Nettoyage
+## 🧹 Nettoyage
 Pour supprimer les fichiers compilés et l’exécutable, utilisez :
 ```make clean```
