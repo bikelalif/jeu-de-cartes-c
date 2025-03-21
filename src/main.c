@@ -2,10 +2,10 @@
 #include <stdlib.h>
 #include <time.h>
 
-#include "board.h"
-#include "card.h"
-#include "interface.h"
-#include "player.h"
+#include "../include/board.h"
+#include "../include/card.h"
+#include "../include/interface.h"
+#include "../include/player.h"
 
 int rand_up_to(int max) {
     int r;
