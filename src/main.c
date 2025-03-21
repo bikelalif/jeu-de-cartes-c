@@ -86,21 +86,55 @@ int main() {
     // Affichage du plateau
     display_board(game_board);
 
+    display_message("\nNote : - Vous pouvez quitter à tout moment la partie en tapant -1\n       - La position d'une carte correspond à son indice dans une liste qui est donc votre main (de plus après avoir entrer l'emplacement d'une carte celle-ci est automatiquement retirée de votre main ainsi, sélectionner deux fois le même emplacement correspondra à deux cartes différentes)\n");
+
     for (int tour = 0; tour < nombre_de_tours; tour++) {
+
+        if (tour == 0)
+        {
+            display_message("\n*************** TOUR 1 ***************");
+        }
+        if (tour == 1)
+        {
+            display_message("\n*************** TOUR 2 ***************");
+        }
+        if (tour == 2)
+        {
+            display_message("\n*************** DERNIER TOUR ! ***************");
+        }
+
+        display_message("\nChers joueurs, préparez-vous à entrer vos paris !\n");
 
         for (int i = 0; i < 4; i++) {
             // On demande au joueurs son pari.
-            gambles[i] = ask_gamble(players[i]);
+            gambles[i] = ask_gamble(players[i]); 
             
+            // On regarde si on doit quitter le jeu
+            if (gambles[i] == -1)
+            {
+                display_message("\n************* Fin du jeu **************\n");
+                exit(0);  // Quitte avec succès
+            }
+            
+
             // On l'écrit sur son ardoise.
             set_slate(players[i], gambles[i]);
         }
         // On affiche l'étât actuel du jeu.
         //display_board(game_board);
 
+        display_message("\nChers joueurs, préparez-vous à re-entrer vos paris mais ATTENTION à l'abris des regards...\n");
+
         for (int i = 0; i < 4; i++) {
             // On demande au joueurs son pari.
             gambles[i] = ask_gamble(players[i]);
+
+            // On regarde si on doit quitter le jeu
+            if (gambles[i] == -1)
+            {
+                display_message("\n************* Fin du jeu **************e\n");
+                exit(0);  // Quitte avec succès
+            }
             
             // On l'écrit sur son ardoise.
             set_slate(players[i], gambles[i]);
@@ -113,14 +147,31 @@ int main() {
         card j4[2];
         card* carte_jouee[4]={j1,j2,j3,j4};
 
+        display_message("\nChers joueurs, préparez-vous à entrer vos cartes !\n");
+
         for (int i = 0; i < 4; i++) {
             // Pour chaque joueur on demande combien de cartes ils veulent jouer.
             int nombre_de_cartes_a_jouer = ask_number_of_played_cards(players[i]);
+
+            // On regarde si on doit quitter le jeu
+            if (nombre_de_cartes_a_jouer == -1)
+            {
+                display_message("\n************* Fin du jeu **************\n");
+                exit(0);  // Quitte avec succès
+            }
             
 
             for (int j = 0; j < nombre_de_cartes_a_jouer; j++) {
                 // On demande quel carte le joueur souhaite jouer.
                 card carte_a_jouer = ask_card(players[i]);
+
+                // On regarde si on doit quitter le jeu
+                if (carte_a_jouer == NULL)
+                {
+                    display_message("\n************* Fin du jeu **************\n");
+                    exit(0);  // Quitte avec succès
+                }
+
                 // On ajoute la carte à l'historique du joueur.
                 carte_jouee[i][j] = carte_a_jouer;
                 // On ajoute la hateur de la carte à la somme des hauteurs de l'équipe du joueur.
@@ -175,7 +226,6 @@ int main() {
             {
                 remove_played_card(players[i],carte_jouee[i][j]);
             }
-            
         }
     }
     // Fin du jeu.
