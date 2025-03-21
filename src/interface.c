@@ -287,6 +287,7 @@ char* all_cards[20][6] = {
         "╚═════════╝"
     }
 };
+}
 
 // Fonction d'affichage pour une équipe (2 joueurs)
 void afficherEquipe1(player p1, player p2, board b) {
