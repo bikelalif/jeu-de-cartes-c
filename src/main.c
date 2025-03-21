@@ -106,6 +106,7 @@ int main() {
             set_slate(players[i], gambles[i]);
         }
 
+        // On crée une liste pour répertorier les cartes jouée par chaque joueur lors du tour
         card j1[2];
         card j2[2];
         card j3[2];
@@ -120,6 +121,7 @@ int main() {
             for (int j = 0; j < nombre_de_cartes_a_jouer; j++) {
                 // On demande quel carte le joueur souhaite jouer.
                 card carte_a_jouer = ask_card(players[i]);
+                // On ajoute la carte à l'historique du joueur.
                 carte_jouee[i][j] = carte_a_jouer;
                 // On ajoute la hateur de la carte à la somme des hauteurs de l'équipe du joueur.
                 hauteurs[i%2] = hauteurs[i%2] + get_value(carte_a_jouer);
@@ -160,6 +162,7 @@ int main() {
         for (int i = 0; i < nombre_de_cartes_jouees; i++) {
             card carte_jouee = get_out_of_game_card(game_board, 0);
 
+            // On retire la carte jouée du plateau à la fin de la manche
             remove_out_of_game_card(game_board, carte_jouee);
             
         }
