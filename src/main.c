@@ -1,10 +1,11 @@
 #include <stdlib.h>
 #include <stdlib.h>
+#include <time.h>
 
-#include "../include/board.h"
-#include "../include/card.h"
-#include "../include/interface.h"
-#include "../include/player.h"
+#include "board.h"
+#include "card.h"
+#include "interface.h"
+#include "player.h"
 
 int rand_up_to(int max) {
     int r;
@@ -15,7 +16,8 @@ int rand_up_to(int max) {
 }
 
 int main() {
-
+// Creation de la graine pour les valeurs aléatoire (TP6).   
+    srand(time(NULL)); 
 // Mise en place du jeu.
 
     // Création d'une liste qui stoque les joueurs.
@@ -81,6 +83,9 @@ int main() {
     // Initialisation de la variable qui enregistrer les hauteurs des cartes des deux équipes lors de ce tours.
     int hauteurs[2] = {0,0};
 
+    // Affichage du plateau
+    display_board(game_board);
+
     for (int tour = 0; tour < nombre_de_tours; tour++) {
 
         for (int i = 0; i < 4; i++) {
@@ -90,7 +95,6 @@ int main() {
             // On l'écrit sur son ardoise.
             set_slate(players[i], gambles[i]);
         }
-
         // On affiche l'étât actuel du jeu.
         //display_board(game_board);
 
@@ -102,14 +106,21 @@ int main() {
             set_slate(players[i], gambles[i]);
         }
 
+        card j1[2];
+        card j2[2];
+        card j3[2];
+        card j4[2];
+        card* carte_jouee[4]={j1,j2,j3,j4};
+
         for (int i = 0; i < 4; i++) {
             // Pour chaque joueur on demande combien de cartes ils veulent jouer.
             int nombre_de_cartes_a_jouer = ask_number_of_played_cards(players[i]);
             
+
             for (int j = 0; j < nombre_de_cartes_a_jouer; j++) {
                 // On demande quel carte le joueur souhaite jouer.
                 card carte_a_jouer = ask_card(players[i]);
-
+                carte_jouee[i][j] = carte_a_jouer;
                 // On ajoute la hateur de la carte à la somme des hauteurs de l'équipe du joueur.
                 hauteurs[i%2] = hauteurs[i%2] + get_value(carte_a_jouer);
 
@@ -129,11 +140,11 @@ int main() {
         for (int i = 0; i < 4; i++)
         {
             int player_bet = get_slate(players[i]);
-            if ((player_bet = 0) && (hauteurs[i%2] > hauteurs[(i+1)%2])) {
+            if ((player_bet == 0) && (hauteurs[i%2] > hauteurs[(i+1)%2])) {
                 int current_score = get_score_of_team(game_board, i%2);
                 set_score_of_team(game_board, i%2, current_score + 1);
             }
-            if ((player_bet = 1) && (hauteurs[i%2] < hauteurs[(i+1)%2])) {
+            if ((player_bet == 1) && (hauteurs[i%2] < hauteurs[(i+1)%2])) {
                 int current_score = get_score_of_team(game_board, i%2);
                 set_score_of_team(game_board, i%2, current_score + 1);
             }
@@ -144,24 +155,31 @@ int main() {
         display_board(game_board);
 
 // On rétir du plateau les cartes jouées.
-        int nombre_de_cartes_jouees = get_number_of_out_of_game_cards(game_board, 0) + get_number_of_out_of_game_cards(game_board, 1);
+        int nombre_de_cartes_jouees = get_number_of_out_of_game_cards(game_board);
 
         for (int i = 0; i < nombre_de_cartes_jouees; i++) {
             card carte_jouee = get_out_of_game_card(game_board, 0);
+
             remove_out_of_game_card(game_board, carte_jouee);
+            
+        }
+        
+// On retire de l'historique du joueurs les cartes jouée
+        for (int i = 0; i < 4; i++)
+        {
+            int nombre_de_cartes = get_number_of_played_cards(players[i]);
+            for (int j = 0; j < nombre_de_cartes; j++)
+            {
+                remove_played_card(players[i],carte_jouee[i][j]);
+            }
+            
         }
     }
-
     // Fin du jeu.
     display_end_game(game_board);
 
 
 // Libération des allocations mémoire.
-
-    for (int i = 0; i < 4; i++) {
-        // Libération de la mémoire alloué à la liste des paris.
-        free(gambles[i]);
-    }
 
     for (int i = 0; i < 20; i++) {
         // Libération de la mémoire allouée à chacune des cartes du paquêt.
@@ -169,7 +187,7 @@ int main() {
     }
 
     // Libération de la mémoire alloué au plateau du jeu.
-    free_board(&game_board);
+    free_board(game_board);
 
     for (int i = 0; i < 4; i++) {
         // Libération de la mémoire alloué aux joueurs.
