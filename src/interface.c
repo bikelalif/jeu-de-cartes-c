@@ -39,10 +39,10 @@ void display_card(card c) {
     char *couleur[] = {"♥️", "♦️", "♠️", "♣️"}; 
     int choix_coul = get_card_id(c) % 4; 
     printf("╔════════╗\n");
-    printf("║ %d    %s ║\n", get_value(c), couleur[choix_coul]);
+    printf("║ %d    %s║\n", get_value(c), couleur[choix_coul]);
     printf("║        ║\n");
     printf("║        ║\n");
-    printf("║ %s    %d ║\n", couleur[choix_coul], get_value(c));
+    printf("║ %s    %d║\n", couleur[choix_coul], get_value(c));
     printf("╚════════╝\n");
 }
 
@@ -50,9 +50,6 @@ void display_card(card c) {
 int ask_gamble(player p) {
     int pari;
     printf("Joueur n°%d, entrez votre pari [0 : Victoire, 1 : Défaite] : ", p->id);
-    while (scanf("%d", &pari) != 1 || (pari != 0 && pari != 1)) {
-        printf("Joueur n°%d, vous ne pouvez parier que Victoire avec 0 ou Défaite avec 1. Entrez votre pari : ", p->id);
-    }
     scanf("%d", &pari);
     while (pari != 0 && pari != 1)
     {
@@ -66,9 +63,6 @@ int ask_gamble(player p) {
 int ask_number_of_played_cards(player p) {
     int nombre_cartes;
     printf("Joueur n°%d, combien de cartes souhaitez-vous poser ? : ", p->id);
-    while (scanf("%d", &nombre_cartes) != 1 || (nombre_cartes != 1 && nombre_cartes != 2)) {
-        printf("Joueur n°%d, vous ne pouvez poser que 1 ou 2 cartes sur la table. Combien souhaitez-vous en poser ? : ", p->id);
-    }
     scanf("%d", &nombre_cartes);
     while ((nombre_cartes != 1 && nombre_cartes != 2))
     {
