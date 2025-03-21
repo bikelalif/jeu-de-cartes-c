@@ -1,39 +1,41 @@
-# Projet Jeu de Cartes
+# 🎴 Projet Jeu de Cartes
 
-## Description
+## 📌 Description
 
-Ce projet implémente un jeu de cartes avec gestion des joueurs, du plateau et des interactions via une interface utilisateur.
+Ce projet implémente un jeu de cartes interactif où plusieurs joueurs s'affrontent selon des règles définies.  
+Il inclut la gestion des cartes, des joueurs, du plateau et une interface pour les interactions.  
 
-## Structure
+## 📂 Structure du projet
 
 - `card.h` : Gestion des cartes (création, manipulation, identification).
 - `player.h` : Gestion des joueurs (création, gestion des mains et des cartes jouées).
 - `board.h` : Gestion du plateau de jeu (organisation des cartes et des joueurs).
 - `interface.h` : Interface utilisateur pour les interactions et l'affichage.
+- `main.c` : Point d’entrée du programme.
 
-## Fonctionnalités principales
+## 🚀 Fonctionnalités principales
 
-✔ Création et gestion des cartes et des joueurs.
+✅ Gestion complète des cartes et des joueurs.  
+✅ Système de tours de jeu et règles associées.  
+✅ Affichage du plateau et interactions via l’interface.  
+✅ Gestion des stratégies et actions des joueurs.  
+✅ Mécanisme de fin de partie et annonce du gagnant.  
 
-✔ Manipulation des cartes (ajout, suppression, jeu de cartes).
+## ⚙️ Compilation et exécution
 
-✔ Affichage du plateau et interactions utilisateur.
+### 🔨 Compilation
 
-✔ Gestion des paris et des tours de jeu.
-
-## Compilation et exécution
-
-Compiler avec :
-   `make`
-
-## Documentation
-
-La documentation se trouve dans le dossier `doc`, elle est générée avec **Doxygen**.
-Pour la générer, exécute :
-
+Pour compiler le projet, exécutez la commande suivante dans le terminal :  
 ```sh
-make doc
-```
+make
+### 🎮 Jouer au jeu
+Une fois le projet compilé, exécutez l'exécutable du jeu en utilisant cette commande :
+```./bin/projet
 
-Les fichiers HTML générés se trouvent dans le dossier `doc/html/` et peuvent être ouverts avec un navigateur.
+##📖 Générer la documentation
+La documentation du projet est générée avec Doxygen. Pour la créer, exécutez la commande suivante dans le terminal :
+```make doc
 
+##🧹 Nettoyage
+Pour supprimer les fichiers compilés et l’exécutable, utilisez :
+```make clean
