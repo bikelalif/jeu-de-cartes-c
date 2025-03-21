@@ -26,16 +26,16 @@ Il inclut la gestion des cartes, des joueurs, du plateau et une interface pour l
 ### 🔨 Compilation
 
 Pour compiler le projet, exécutez la commande suivante dans le terminal :  
-```sh
+```sh``
 make
 ### 🎮 Jouer au jeu
 Une fois le projet compilé, exécutez l'exécutable du jeu en utilisant cette commande :
-```./bin/projet
+```./bin/projet```
 
 ##📖 Générer la documentation
 La documentation du projet est générée avec Doxygen. Pour la créer, exécutez la commande suivante dans le terminal :
-```make doc
+```make doc```
 
 ##🧹 Nettoyage
 Pour supprimer les fichiers compilés et l’exécutable, utilisez :
-```make clean
+```make clean```
