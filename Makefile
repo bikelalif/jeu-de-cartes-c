@@ -7,7 +7,7 @@ BIN_DIR = bin
 all: $(BIN_DIR)/projet
 
 # Création de l'exécutable
-$(BIN_DIR)/projet: $(OBJ_DIR)/card.o $(OBJ_DIR)/player.o $(OBJ_DIR)/board.o $(OBJ_DIR)/interface.o
+$(BIN_DIR)/projet: $(OBJ_DIR)/main.o $(OBJ_DIR)/card.o $(OBJ_DIR)/player.o $(OBJ_DIR)/board.o $(OBJ_DIR)/interface.o
 	$(CC) $(CFLAGS) -o $(BIN_DIR)/projet $^
 
 # Compilation des fichiers .c en .o
