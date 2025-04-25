@@ -20,7 +20,7 @@ int main() {
     srand(time(NULL)); 
 // Mise en place du jeu.
 
-    // Création d'une liste qui stoque les joueurs.
+    // Création d'une liste qui stocke les joueurs.
     player players[4];
 
     // Allocation de l'espace mémoire nécessaire pour chacun des joueurs.
@@ -30,6 +30,9 @@ int main() {
 
     // Allocation de l'espace mémoire pour le plateau du jeu.
     board game_board = create_board();
+
+    // Création d'une liste qui stocke les jetons des joueurs.
+    int jetons[4] = {20,20,20,20};
 
     // Création d'un tableau de taille 20 carte qui contient l'espace nécessaire pour celle-ci.
     card cards[20];
@@ -84,7 +87,9 @@ int main() {
     int hauteurs[2] = {0,0};
 
     // Affichage du plateau
-    display_board(game_board);
+    set_score_of_team(game_board, 0, 40);
+    set_score_of_team(game_board, 1, 40);
+    display_board(game_board, jetons);
 
     display_message("\nNote : - Vous pouvez quitter à tout moment la partie en tapant -1\n       - La position d'une carte correspond à son indice dans une liste qui est donc votre main (de plus après avoir entrer l'emplacement d'une carte celle-ci est automatiquement retirée de votre main ainsi, sélectionner deux fois le même emplacement correspondra à deux cartes différentes)\n");
 
@@ -106,8 +111,8 @@ int main() {
         display_message("\nChers joueurs, préparez-vous à entrer vos paris !\n");
 
         for (int i = 0; i < 4; i++) {
-            // On demande au joueurs son pari.
-            gambles[i] = ask_gamble(players[i]); 
+            // On demande au joueur le nombre de jetons qu'il veux miser.
+            gambles[i] = ask_gamble(players[i], jetons);
             
             // On regarde si on doit quitter le jeu
             if (gambles[i] == -1)
@@ -126,13 +131,13 @@ int main() {
         display_message("\nChers joueurs, préparez-vous à re-entrer vos paris mais ATTENTION à l'abris des regards...\n");
 
         for (int i = 0; i < 4; i++) {
-            // On demande au joueurs son pari.
-            gambles[i] = ask_gamble(players[i]);
+            // On demande au joueur le nombre de jetons qu'il veux miser.
+            gambles[i] = ask_gamble(players[i], jetons);
 
             // On regarde si on doit quitter le jeu
             if (gambles[i] == -1)
             {
-                display_message("\n************* Fin du jeu **************e\n");
+                display_message("\n************* Fin du jeu **************\n");
                 exit(0);  // Quitte avec succès
             }
             
@@ -192,20 +197,21 @@ int main() {
 
         for (int i = 0; i < 4; i++)
         {
-            int player_bet = get_slate(players[i]);
-            if ((player_bet == 0) && (hauteurs[i%2] > hauteurs[(i+1)%2])) {
+            if (hauteurs[i%2] > hauteurs[(i+1)%2]) {
+                jetons[i] = jetons[i] + 2*gambles[i];
                 int current_score = get_score_of_team(game_board, i%2);
-                set_score_of_team(game_board, i%2, current_score + 1);
+                set_score_of_team(game_board, i%2, current_score + 2*gambles[i]);
             }
-            if ((player_bet == 1) && (hauteurs[i%2] < hauteurs[(i+1)%2])) {
+            else {
+                jetons[i] = jetons[i] - gambles[i];
                 int current_score = get_score_of_team(game_board, i%2);
-                set_score_of_team(game_board, i%2, current_score + 1);
+                set_score_of_team(game_board, i%2, current_score - gambles[i]);
             }
         }
         
 
 // On affiche l'étât du jeu à la fin du tour.
-        display_board(game_board);
+        display_board(game_board, jetons);
 
 // On rétir du plateau les cartes jouées.
         int nombre_de_cartes_jouees = get_number_of_out_of_game_cards(game_board);
