@@ -47,13 +47,14 @@ void display_card(card c) {
 }
 
 
-int ask_gamble(player p) {
+int ask_gamble(player p, int jetons[4]) {
+    if (jetons[p->id] == 0) return 0;
     int pari;
-    printf("Joueur n°%d, entrez votre pari [0 : Victoire, 1 : Défaite] : ", p->id);
+    printf("Joueur n°%d, entrez le nombre de jetons que vous voulez parié : ", p->id);
     scanf("%d", &pari);
-    while (pari != 0 && pari != 1 && pari != -1)
+    while (pari == 0 || pari > jetons[p->id - 1] || pari < -1)
     {
-        printf("Joueur n°%d, vous ne pouvez parier que Victoire avec 0 ou Défaite avec 1. Entrez votre pari : ", p->id);
+        printf("Joueur n°%d, vous devez parier un nombre de jetons compris entre 0 et votre nombre de jetons inclus : ", p->id);
         scanf("%d", &pari);
     }
     return pari;
@@ -283,28 +284,10 @@ char* all_cards[20][6] = {
 
 
 // Fonction d'affichage pour une équipe (2 joueurs)
-void afficherEquipe1(player p1, player p2, board b) {
-    printf("\n┌──────────────────┬───────────────────────────────────────────────────────\n");
-    printf("│ Équipe 1 : %d pts │\n",get_score_of_team(b,0));
-    printf("└──────────────────┘\n\n");
-
-    char* bet1;
-    char* bet2;
-    if (get_slate(p1)==0)
-    {
-        bet1 = "Victoire";
-    }
-    else {
-        bet1 = "Défaite";
-    }
-
-    if (get_slate(p2)==0)
-    {
-        bet2 = "Victoire";
-    }
-    else {
-        bet2 = "Défaite";
-    }
+void afficherEquipe1(player p1, player p2, board b, int jetons[4]) {
+    printf("\n┌──────────────────────┬───────────────────────────────────────────────────────\n");
+    printf("│ Équipe 1 : %d Jetons │\n",get_score_of_team(b,0));
+    printf("└──────────────────────┘\n\n");
     
     int nombre_de_carte_dans_la_main = get_size_of_hand(p1);
 
@@ -312,13 +295,13 @@ void afficherEquipe1(player p1, player p2, board b) {
 
     for(int i = 0; i<nombre_de_carte_dans_la_main; i++) printf("          ");
 
-    printf("         joueur 3 : \n");
+    printf("                    joueur 3 : \n");
 
-    printf("Bet : %s",bet1);
+    printf("Jetons : %d",jetons[0]);
 
     for(int i = 0; i<nombre_de_carte_dans_la_main; i++) printf("          ");
 
-    printf("      Bet : %s \n",bet2);
+    printf("                   Jetons : %d \n",jetons[2]);
 
     for (int i = 0; i < 6; i++) {
         for (int j = 0; j < get_size_of_hand(p1); j++) {
@@ -340,25 +323,8 @@ void afficherEquipe1(player p1, player p2, board b) {
 }
 
 // Fonction d'affichage pour une équipe (2 joueurs)
-void afficherEquipe2(player p1, player p2, board b) {
+void afficherEquipe2(player p1, player p2, board b, int jetons[4]) {
     printf("\n\n");
-    char* bet1;
-    char* bet2;
-    if (get_slate(p1)==0)
-    {
-        bet1 = "Victoire";
-    }
-    else {
-        bet1 = "Défaite";
-    }
-
-    if (get_slate(p2)==0)
-    {
-        bet2 = "Victoire";
-    }
-    else {
-        bet2 = "Défaite";
-    }
 
     int nombre_de_carte_dans_la_main = get_size_of_hand(p1);
 
@@ -366,13 +332,13 @@ void afficherEquipe2(player p1, player p2, board b) {
 
     for(int i = 0; i<nombre_de_carte_dans_la_main; i++) printf("          ");
 
-    printf("         joueur 4 : \n");
+    printf("                    joueur 4 : \n");
 
-    printf("Bet : %s",bet1);
+    printf("Jetons : %d",jetons[1]);
 
     for(int i = 0; i<nombre_de_carte_dans_la_main; i++) printf("          ");
 
-    printf("      Bet : %s \n",bet2);
+    printf("                   Jetons : %d \n",jetons[3]);
 
     for (int i = 0; i < 6; i++) {
         for (int j = 0; j < get_size_of_hand(p1); j++) {
@@ -391,9 +357,9 @@ void afficherEquipe2(player p1, player p2, board b) {
         printf("\n");
     }
 
-    printf("\n┌──────────────────┐\n");
-    printf("│ Équipe 2 : %d pts │\n",get_score_of_team(b,1));
-    printf("└──────────────────┴───────────────────────────────────────────────────────\n\n");
+    printf("\n┌──────────────────────┐\n");
+    printf("│ Équipe 2 : %d Jetons │\n",get_score_of_team(b,1));
+    printf("└──────────────────────┴───────────────────────────────────────────────────\n\n");
 }
 
 // Fonction pour afficher les cartes du centre (3 cartes au-dessus des joueurs)
@@ -409,7 +375,7 @@ void afficherCartesCentre(int* centre, int len) {
     }
 }
 
-void display_board(board b) {
+void display_board(board b, int jetons[4]) {
 
     player joueur1 = b->teams[0][0];
     player joueur3 = b->teams[0][1];
@@ -443,7 +409,7 @@ void display_board(board b) {
     };
 
     // Affichage de la première équipe
-    afficherEquipe1(joueur1, joueur3, b);
+    afficherEquipe1(joueur1, joueur3, b, jetons);
 
     if (centre1[0] != -1) {
         // Affichage des cartes au centre
@@ -453,7 +419,7 @@ void display_board(board b) {
     }
 
     // Affichage de la deuxième équipe
-    afficherEquipe2(joueur2, joueur4, b);
+    afficherEquipe2(joueur2, joueur4, b, jetons);
 }
 
 
