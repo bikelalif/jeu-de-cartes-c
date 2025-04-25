@@ -286,10 +286,6 @@ int get_slate(player p){
 
 // Fonction qui permet de fixer le pari d'un joueur
 void set_slate(player p, int pari){
-    //si le pari est différent de 0 ou 1: erreur
-    if(pari!=0 && pari!=1){
-        return;
-    }
     p->pari=pari;
 }
 //
