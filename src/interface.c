@@ -36,13 +36,30 @@ struct player {
 };
 
 void display_card(card c) {
-    char *couleur[] = {"♥️", "♦️", "♠️", "♣️"}; 
-    int choix_coul = get_card_id(c) % 4; 
+    if (!c) {
+        printf("Carte invalide (NULL)\n");
+        return;
+    }
+
+    char* symbole_couleur;
+    switch (get_color(c)) {
+        case COULEUR_ROUGE:
+            symbole_couleur = "♥️";
+            break;
+        case COULEUR_NOIRE:
+            symbole_couleur = "♠️";
+            break;
+        case COULEUR_INCONNUE:
+        default:
+            symbole_couleur = "?";
+            break;
+    }
+
     printf("╔════════╗\n");
-    printf("║ %d    %s ║\n", get_value(c), couleur[choix_coul]);
+    printf("║ %d    %s ║\n", get_value(c), symbole_couleur);
     printf("║        ║\n");
     printf("║        ║\n");
-    printf("║ %s    %d ║\n", couleur[choix_coul], get_value(c));
+    printf("║ %s    %d ║\n", symbole_couleur, get_value(c));
     printf("╚════════╝\n");
 }
 
