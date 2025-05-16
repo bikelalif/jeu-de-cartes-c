@@ -1,33 +1,27 @@
 #ifndef __CARD_H
 #define __CARD_H
 
+#include "constantes.h" // Pour les constantes des couleurs
+
 /**
  * @brief Énumération des différents types de cartes spéciales.
  * Les noms correspondent à ceux donnés dans le sujet du projet.
  */
-//TODO coder 
 typedef enum {
     CARTE_NORMALE, // Pour les cartes non spéciales (valeur 1 à 5)
     THUY_VO,
-    // DAVID_ROUSSEL,
-    // ABASS_SAGNA,
-    // RENAUD_RIOBOO,
-    // KEVIN_GOILARD,
-    // LAURENCE_BOURARD,
-    // ANNE_LAURE_LIGOZAT,
-    // VINCENT_FAGNON,
-    // VALENTIN_HONORE,
-    // FETIA_BANNOUR,
-    // CHRISTOPHE_MOUILLERON,
-    // DJIBRIL_AURELIEN_DEMBELE_CABOT,
-    // LUCIENNE_PACAVE,
-    // LAWANDA_GAYDU,
-    // MATHILDE_MOUGEOT,
-    // DIMITRI_WATEL,
-    // CYRIL_BENEZET,
-    // MARIE_SZAFRANSKI
     // Ajoutez d'autres types de cartes spéciales ici si nécessaire
 } TypeCarteSpeciale;
+
+/**
+ * @brief Énumération des couleurs de cartes.
+ * Utilisé pour différencier les cartes rouges, noires, etc.
+ */
+typedef enum {
+    COULEUR_ROUGE,
+    COULEUR_NOIRE,
+    COULEUR_INCONNUE // Valeur par défaut si non initialisée
+} CouleurCarte;
 
 typedef struct card* card;
 
@@ -36,7 +30,8 @@ typedef struct card* card;
  * Le type de carte (normale ou spéciale) est déterminé par l'argument card_type.
  * Si card_type est CARTE_NORMALE, la valeur initiale est 0 (modifiable par set_value).
  * Si card_type est un type spécial, la valeur est 0 (non modifiable) et le type spécial est défini.
- * * @param card_type Le type de carte à créer (issu de l'enum TypeCarteSpeciale).
+ * La couleur par défaut est COULEUR_INCONNUE (modifiable par set_color).
+ * @param card_type Le type de carte à créer (issu de l'enum TypeCarteSpeciale).
  * @return Une nouvelle carte avec un identifiant unique. NULL en cas d'erreur d'allocation.
  */
 card create_card(TypeCarteSpeciale card_type);
@@ -81,6 +76,22 @@ int get_value(card c);
 void set_value(card c, int value);
 
 /**
+ * @brief Récupère la couleur d'une carte.
+ * 
+ * @param c La carte dont la couleur doit être retournée.
+ * @return La couleur de la carte (CouleurCarte).
+ */
+CouleurCarte get_color(card c);
+
+/**
+ * @brief Définit la couleur d'une carte.
+ * 
+ * @param c La carte dont la couleur doit être définie.
+ * @param color La couleur à attribuer à la carte.
+ */
+void set_color(card c, CouleurCarte color);
+
+/**
  * @brief Vérifie si une carte est une carte spéciale.
  * @param c La carte à vérifier.
  * @return 1 si la carte est spéciale, 0 sinon. Renvoie 0 si c est NULL.
@@ -112,4 +123,5 @@ const char* get_special_card_name(card c);
  * @param new_type Le nouveau TypeCarteSpeciale pour la carte.
  */
 void card_set_special_type(card c, TypeCarteSpeciale new_type);
+
 #endif
