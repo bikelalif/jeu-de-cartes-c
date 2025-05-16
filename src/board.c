@@ -130,6 +130,7 @@ void remove_out_of_game_card(board b, card c) {
     b->num_out_of_game_cards = new_size; // Met à jour la taille
 }
 
+
 void board_apply_thuy_vo_effect(board b, card target_card) {
     if (target_card == NULL) {
         return;
@@ -150,10 +151,9 @@ void board_apply_thuy_vo_effect(board b, card target_card) {
         printf("Carte ID %d était déjà une carte normale.\n", get_card_id(target_card));
     }
     
-    //  TODO
-    // La partie "rouge" de l'effet ("devient un 1 rouge") sera gérée
-    // lorsque les couleurs des cartes seront implémentées (Tâche E.2).
-    //card_set_color(target_card, COULEUR_ROUGE);
+    // Application de la couleur rouge suite à l'effet Thuy Vo
+    set_color(target_card, COULEUR_ROUGE);
+    printf("Carte ID %d : couleur mise à ROUGE.\n", get_card_id(target_card));
 
     printf("Effet Thuy Vo appliqué avec succès à la carte ID %d.\n", get_card_id(target_card));
 }
