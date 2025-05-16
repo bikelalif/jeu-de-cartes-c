@@ -5,6 +5,7 @@
 struct card {
     int id;
     int value;
+    TypeCarteSpeciale special_type;
 };
 
 // Liste chaînée pour stocker les cartes
@@ -19,7 +20,7 @@ static card_node* card_list = NULL;
 static int next_card_id = 1;
 
 // Création d'une nouvelle carte
-card create_card() {
+card create_card(TypeCarteSpeciale card_type) {
     card_node* new = malloc(sizeof(card_node));
     if (!new) {
         return NULL;
@@ -32,6 +33,7 @@ card create_card() {
     }
 
     new->carte->id = next_card_id++;
+    new->carte->special_type = card_type;
     new->carte->value = 0;  // On fixe la valeur initiale de la carte
     new->next = card_list;
     card_list = new;
@@ -106,5 +108,43 @@ void set_value(card c, int value){
 if(c==NULL){
     return;
 }
-c->value=value;
+c->value=value; //TODO peut boquer
+}
+
+int is_special_card(card c) {
+    if (!c) {
+        return 0; // carte null= sans spé
+    }
+    return c->special_type != CARTE_NORMALE;
+}
+
+TypeCarteSpeciale get_special_card_type(card c) {
+    if (!c) {
+        return CARTE_NORMALE; 
+    }
+    return c->special_type;
+}
+
+const char* get_special_card_name(card c) {
+    if (!c) {
+        return "Carte Inconnue (NULL)";
+    }
+
+    switch (c->special_type) {
+        case CARTE_NORMALE:
+            return "Carte Normale";
+        case THUY_VO:
+            return "Thuy Vo";
+        // case DAVID_ROUSSEL:
+        //     return "David Roussel";
+        default:
+            return "Type Spécial Non Géré"; 
+    }
+}
+
+void card_set_special_type(card c, TypeCarteSpeciale new_type) {
+    if (c == NULL) {
+        return;
+    }
+    c->special_type = new_type;
 }

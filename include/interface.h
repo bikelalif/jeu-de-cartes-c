@@ -11,7 +11,7 @@
  * scores, players' hands, bets, and any other relevant game data.
  * @param b A valid board object representing the current game state.
  */
-void display_board(board b);
+void display_board(board b,int jetons[4]);
 
 /**
  * @brief Asks the player for their bet.
@@ -20,7 +20,7 @@ void display_board(board b);
  * @param p A valid player object representing the player making the bet.
  * @return An integer representing the player's bet.
  */
-int ask_gamble(player p);
+int ask_gamble(player p, int jetons[4]);
 
 /**
  * @brief Asks the player how many cards they wish to play.
@@ -56,4 +56,12 @@ void display_end_game(board b);
  */
 void display_message(char* message);
 
+/**
+ * @brief Demande au joueur l'ID de la carte qu'il souhaite cibler pour un effet.
+ * Utilisé par exemple pour l'effet de la carte Thuy Vo.
+ * Le message d'invite sera générique.
+ * @param p Le joueur qui fait le choix.
+ * @return L'ID de la carte entrée par le joueur, ou une valeur négative/spécifique en cas d'annulation ou d'erreur de saisie.
+ */
+int interface_ask_target_card_id(player p);
 #endif

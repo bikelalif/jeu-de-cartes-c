@@ -119,7 +119,7 @@ void display_end_game (board b){
 }
 
 // Tableau global de toutes les cartes (à remplacer par tes vraies cartes)
-char* all_cards[20][6] = {
+char* all_cards[24][6] = {
     {
         "╔═════════╗",
         "║ 1     ♠️ ║",
@@ -279,8 +279,41 @@ char* all_cards[20][6] = {
         "║         ║",
         "║ ♣️     5 ║",
         "╚═════════╝"
+    },
+    {
+        "╔═════════╗",
+        "║ ✡︎     ✡︎ ║",
+        "║         ║",
+        "║         ║",
+        "║ ✡︎     ✡︎ ║",
+        "╚═════════╝"
+    },
+    {
+        "╔═════════╗",
+        "║ ✡︎     ✡︎ ║",
+        "║         ║",
+        "║         ║",
+        "║ ✡︎     ✡︎ ║",
+        "╚═════════╝"
+    },
+    {
+        "╔═════════╗",
+        "║ ✡︎     ✡︎ ║",
+        "║         ║",
+        "║         ║",
+        "║ ✡︎     ✡︎ ║",
+        "╚═════════╝"
+    },
+    {
+        "╔═════════╗",
+        "║ ✡︎     ✡︎ ║",
+        "║         ║",
+        "║         ║",
+        "║ ✡︎     ✡︎ ║",
+        "╚═════════╝"
     }
 };
+
 
 
 // Fonction d'affichage pour une équipe (2 joueurs)
@@ -422,41 +455,34 @@ void display_board(board b, int jetons[4]) {
     afficherEquipe2(joueur2, joueur4, b, jetons);
 }
 
+int interface_ask_target_card_id(player p) {
+    if (p == NULL) {
+        fprintf(stderr, "Erreur (interface_ask_target_card_id): Joueur NULL.\n");
+        return -1; // Valeur d'erreur, -1 est aussi utilisé pour annuler
+    }
 
+    int card_id_input = 0; // Initialisation
+    int scanf_result;
 
+    // Utilisation de p->id (nécessite la définition de struct player ici ou une fonction get_player_id)
+    // En se basant sur la définition locale de struct player que vous avez fournie :
+    printf("Entrez l'ID de la carte à cibler : ");
+    
+    scanf_result = scanf("%d", &card_id_input);
 
+    // Vider le buffer d'entrée pour éviter des problèmes avec les scanf suivants
+    int c_flush;
+    while ((c_flush = getchar()) != '\n' && c_flush != EOF);
 
+    if (scanf_result != 1) {
+        printf("Saisie invalide. Veuillez entrer un nombre entier pour l'ID.\n");
+        return -2;
+    }
 
+    if (card_id_input <= 0) { // Les ID de carte sont supposés être strictement positifs
+        printf("ID de carte invalide (doit être un nombre positif, ou -1 pour annuler).\n");
+        return -3;
+    }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    return card_id_input;
+}

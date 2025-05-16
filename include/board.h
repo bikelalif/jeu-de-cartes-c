@@ -102,4 +102,15 @@ card get_out_of_game_card(board b, int card_index);
  */
 void remove_out_of_game_card(board b, card c);
 
+/**
+ * @brief Applique l'effet de la carte spéciale "Thuy Vo".
+ * L'effet est : "Choisissez une carte posée ce tour ci, cette carte devient un 1 rouge. 
+ * S'il s'agit d'une carte spéciale, son pouvoir ne s'activera pas."
+ * Cette fonction modifie la carte cible pour qu'elle devienne une carte normale de valeur 1.
+ * * @param b Le plateau de jeu (peut être nécessaire pour des effets plus complexes, non utilisé ici).
+ * @param target_card La carte sur la table qui est ciblée par l'effet de Thuy Vo.
+ */
+void board_apply_thuy_vo_effect(board b, card target_card);
+
+//TODO: ajouter des effets
 #endif
