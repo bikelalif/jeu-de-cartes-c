@@ -4,6 +4,7 @@
 #include "board.h"
 #include "player.h"
 #include "card.h"
+#include "constantes.h" // Pour gérer les couleurs si besoin
 
 /**
  * @brief Displays all information about the game board.
@@ -11,7 +12,7 @@
  * scores, players' hands, bets, and any other relevant game data.
  * @param b A valid board object representing the current game state.
  */
-void display_board(board b,int jetons[4]);
+void display_board(board b, int jetons[4]);
 
 /**
  * @brief Asks the player for their bet.
@@ -64,4 +65,12 @@ void display_message(char* message);
  * @return L'ID de la carte entrée par le joueur, ou une valeur négative/spécifique en cas d'annulation ou d'erreur de saisie.
  */
 int interface_ask_target_card_id(player p);
+
+/**
+ * @brief Affiche les informations d'une carte (valeur, type spécial) avec sa couleur.
+ * Cette fonction gère l'affichage couleur de la carte selon son champ color.
+ * @param c La carte à afficher.
+ */
+void display_card(card c);
+
 #endif
