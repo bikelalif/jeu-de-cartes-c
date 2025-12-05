@@ -44,10 +44,10 @@ void display_card(card c) {
     char* symbole_couleur;
     switch (get_color(c)) {
         case COULEUR_ROUGE:
-            symbole_couleur = "♥️";
+            symbole_couleur = "♥";
             break;
         case COULEUR_NOIRE:
-            symbole_couleur = "♠️";
+            symbole_couleur = "♠";
             break;
         case COULEUR_INCONNUE:
         default:
@@ -55,12 +55,10 @@ void display_card(card c) {
             break;
     }
 
-    printf("╔════════╗\n");
-    printf("║ %d    %s ║\n", get_value(c), symbole_couleur);
-    printf("║        ║\n");
-    printf("║        ║\n");
-    printf("║ %s    %d ║\n", symbole_couleur, get_value(c));
-    printf("╚════════╝\n");
+    printf("+---+\n");
+    printf("|%d %s|\n", get_value(c), symbole_couleur);
+    printf("|%s %d|\n", symbole_couleur, get_value(c));
+    printf("+---+\n");
 }
 
 
@@ -135,291 +133,105 @@ void display_end_game (board b){
     printf("####################################\n");
 }
 
-// Tableau global de toutes les cartes (à remplacer par tes vraies cartes)
-char* all_cards[24][6] = {
-    {
-        "╔═════════╗",
-        "║ 1     ♠️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♠️     1 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 2     ♠️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♠️     2 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 3     ♠️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♠️     3 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 4     ♠️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♠️     4 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 5     ♠️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♠️     5 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 1     ♦️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♦️     1 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 2     ♦️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♦️     2 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 3     ♦️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♦️     3 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 4     ♦️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♦️     4 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 5     ♦️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♦️     5 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 1     ♥️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♥️     1 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 2     ♥️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♥️     2 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 3     ♥️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♥️     3 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 4     ♥️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♥️     4 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 5     ♠️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♠️     5 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 1     ♣️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♣️     1 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 2     ♣️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♣️     2 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 3     ♣️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♣️     3 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 4     ♣️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♣️     4 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ 5     ♣️ ║",
-        "║         ║",
-        "║         ║",
-        "║ ♣️     5 ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ ✡︎     ✡︎ ║",
-        "║         ║",
-        "║         ║",
-        "║ ✡︎     ✡︎ ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ ✡︎     ✡︎ ║",
-        "║         ║",
-        "║         ║",
-        "║ ✡︎     ✡︎ ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ ✡︎     ✡︎ ║",
-        "║         ║",
-        "║         ║",
-        "║ ✡︎     ✡︎ ║",
-        "╚═════════╝"
-    },
-    {
-        "╔═════════╗",
-        "║ ✡︎     ✡︎ ║",
-        "║         ║",
-        "║         ║",
-        "║ ✡︎     ✡︎ ║",
-        "╚═════════╝"
-    }
+// Tableau global de toutes les cartes - format compact ASCII pur
+char* all_cards[24][4] = {
+    // Pique (Spade) 1-5
+    { "+---+", "|1 S|", "|S 1|", "+---+" },
+    { "+---+", "|2 S|", "|S 2|", "+---+" },
+    { "+---+", "|3 S|", "|S 3|", "+---+" },
+    { "+---+", "|4 S|", "|S 4|", "+---+" },
+    { "+---+", "|5 S|", "|S 5|", "+---+" },
+    // Carreau (Diamond) 1-5
+    { "+---+", "|1 D|", "|D 1|", "+---+" },
+    { "+---+", "|2 D|", "|D 2|", "+---+" },
+    { "+---+", "|3 D|", "|D 3|", "+---+" },
+    { "+---+", "|4 D|", "|D 4|", "+---+" },
+    { "+---+", "|5 D|", "|D 5|", "+---+" },
+    // Coeur (Heart) 1-5
+    { "+---+", "|1 H|", "|H 1|", "+---+" },
+    { "+---+", "|2 H|", "|H 2|", "+---+" },
+    { "+---+", "|3 H|", "|H 3|", "+---+" },
+    { "+---+", "|4 H|", "|H 4|", "+---+" },
+    { "+---+", "|5 H|", "|H 5|", "+---+" },
+    // Trefle (Club) 1-5
+    { "+---+", "|1 C|", "|C 1|", "+---+" },
+    { "+---+", "|2 C|", "|C 2|", "+---+" },
+    { "+---+", "|3 C|", "|C 3|", "+---+" },
+    { "+---+", "|4 C|", "|C 4|", "+---+" },
+    { "+---+", "|5 C|", "|C 5|", "+---+" },
+    // Cartes speciales (Joker/Star)
+    { "+---+", "|* *|", "|* *|", "+---+" },
+    { "+---+", "|* *|", "|* *|", "+---+" },
+    { "+---+", "|* *|", "|* *|", "+---+" },
+    { "+---+", "|* *|", "|* *|", "+---+" }
 };
 
 
 
 // Fonction d'affichage pour une équipe (2 joueurs)
 void afficherEquipe1(player p1, player p2, board b, int jetons[4]) {
-    printf("\n┌──────────────────────┬───────────────────────────────────────────────────────\n");
-    printf("│ Équipe 1 : %d Jetons │\n",get_score_of_team(b,0));
-    printf("└──────────────────────┘\n\n");
+    printf("\n=== Equipe 1 : %d Jetons ===\n\n",get_score_of_team(b,0));
     
-    int nombre_de_carte_dans_la_main = get_size_of_hand(p1);
+    int nb1 = get_size_of_hand(p1);
+    int nb2 = get_size_of_hand(p2);
 
-    printf("joueur 1 :");
+    printf("J1 (%dj)", jetons[0]);
+    for(int i = 0; i < nb1; i++) printf("      ");
+    printf("  J3 (%dj)\n", jetons[2]);
 
-    for(int i = 0; i<nombre_de_carte_dans_la_main; i++) printf("          ");
-
-    printf("                    joueur 3 : \n");
-
-    printf("Jetons : %d",jetons[0]);
-
-    for(int i = 0; i<nombre_de_carte_dans_la_main; i++) printf("          ");
-
-    printf("                   Jetons : %d \n",jetons[2]);
-
-    for (int i = 0; i < 6; i++) {
-        for (int j = 0; j < get_size_of_hand(p1); j++) {
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < nb1; j++) {
             card carte = get_card_in_hand(p1, j);
             int id = get_card_id(carte);
-            printf("%s  ", all_cards[id-1][i]);
+            printf("%s ", all_cards[id-1][i]);
         }
-
-        printf("                   ");  // espace entre les deux joueurs
-
-        for (int j = 0; j < get_size_of_hand(p2); j++) {
+        printf("  ");
+        for (int j = 0; j < nb2; j++) {
             card carte = get_card_in_hand(p2, j);
             int id = get_card_id(carte);
-            printf("%s  ", all_cards[id-1][i]);
+            printf("%s ", all_cards[id-1][i]);
         }
         printf("\n");
     }
-    printf("\n");
 }
 
 // Fonction d'affichage pour une équipe (2 joueurs)
 void afficherEquipe2(player p1, player p2, board b, int jetons[4]) {
-    printf("\n\n");
+    printf("\n");
 
-    int nombre_de_carte_dans_la_main = get_size_of_hand(p1);
+    int nb1 = get_size_of_hand(p1);
+    int nb2 = get_size_of_hand(p2);
 
-    printf("joueur 2 :");
+    printf("J2 (%dj)", jetons[1]);
+    for(int i = 0; i < nb1; i++) printf("      ");
+    printf("  J4 (%dj)\n", jetons[3]);
 
-    for(int i = 0; i<nombre_de_carte_dans_la_main; i++) printf("          ");
-
-    printf("                    joueur 4 : \n");
-
-    printf("Jetons : %d",jetons[1]);
-
-    for(int i = 0; i<nombre_de_carte_dans_la_main; i++) printf("          ");
-
-    printf("                   Jetons : %d \n",jetons[3]);
-
-    for (int i = 0; i < 6; i++) {
-        for (int j = 0; j < get_size_of_hand(p1); j++) {
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < nb1; j++) {
             card carte = get_card_in_hand(p1, j);
             int id = get_card_id(carte);
-            printf("%s  ", all_cards[id-1][i]);
+            printf("%s ", all_cards[id-1][i]);
         }
-
-        printf("                   ");  // espace entre les deux joueurs
-
-        for (int j = 0; j < get_size_of_hand(p2); j++) {
+        printf("  ");
+        for (int j = 0; j < nb2; j++) {
             card carte = get_card_in_hand(p2, j);
             int id = get_card_id(carte);
-            printf("%s  ", all_cards[id-1][i]);
+            printf("%s ", all_cards[id-1][i]);
         }
         printf("\n");
     }
 
-    printf("\n┌──────────────────────┐\n");
-    printf("│ Équipe 2 : %d Jetons │\n",get_score_of_team(b,1));
-    printf("└──────────────────────┴───────────────────────────────────────────────────\n\n");
+    printf("\n=== Equipe 2 : %d Jetons ===\n\n",get_score_of_team(b,1));
 }
 
 // Fonction pour afficher les cartes du centre (3 cartes au-dessus des joueurs)
 void afficherCartesCentre(int* centre, int len) {
     printf("\n");
-    for (int i = 0; i < 6; i++) {
-        printf("                  %s", all_cards[centre[0] - 1][i]);
+    for (int i = 0; i < 4; i++) {
+        printf("        %s", all_cards[centre[0] - 1][i]);
         for (int j = 1; j < len; j++)
         {
-            printf("  %s", all_cards[centre[j] - 1][i]);
+            printf(" %s", all_cards[centre[j] - 1][i]);
         };
         printf("\n");
     }
